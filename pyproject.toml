@@ -1,0 +1,26 @@
+# Source distribution configuration for tools/build_release.py.
+# The desktop runs in the GSAS-II App interpreter, directly from source.
+[tool.kailong.release]
+product = "Kailong-PDF"
+directories = [".github", "docs", "example", "launcher", "notebooks", "tests", "tools"]
+required = [
+  "kailong.py", "kailong.cmd", "kailong_cli.py", "kailong.ico",
+  "crystal_edit.py", "manual.py", "manual_cli.py", "manual_kernel.py",
+  "manual_dialog.py", "manual_bayes.py", "manual_ui_check.py",
+  "joint35.py", "micro35.py", "bragg35.py", "bragg_input.py",
+  "joint_cli.py", "joint_dialog.py", "joint_view.py", "joint_ui_check.py",
+  "docs/joint-api.md", "docs/joint.schema.json",
+  "pairs40.py", "pairs40_dialog.py", "pairs40_ui_check.py", "cif40.py",
+  "ase40.py", "ase40_worker.py", "ase40_dialog.py", "ase40_ui_check.py", "docs/ase40.md",
+  "box40.py", "box40_dialog.py", "box40_cli.py", "box40_ui_check.py", "docs/box40.md",
+  "docs/manual-api.md", "docs/manual.schema.json",
+  "example/synthetic_mix.gr", "example/synthetic_Fe.cif",
+  "launcher/Kailong.cs", "docs/Kailong-Manual-zh-CN.pdf", "docs/Kailong-PDF.pdf",
+  "docs/manual.html", "docs/guide.html", "docs/synthetic-reference.json", "docs/quickstart.zh-CN.md",
+  "notebooks/Demo.ipynb", "notebooks/Benchmark.ipynb",
+  "example/synthetic_Ni.fq", "example/synthetic_Ni.gr", "example/synthetic_Ni.cif",
+  "example/synthetic_P2.gr", "example/synthetic_P2.cif",
+  ".github/workflows/numerics.yml", "README.md", "README.en.md", "CHANGELOG.md",
+  "CITATION.cff", "LICENSE", "THIRD_PARTY.md", "AUTHORS.md", "SECURITY.md",
+  "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "docs/release.md", "RELEASE_NOTES.md"
+]

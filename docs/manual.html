@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>Kailong PDF 4.0.0rc1 · 用户操作手册</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#163750;background:#e7eff3;font:11.3pt/1.7 Arial,"Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:210mm;height:296.7mm;margin:auto;background:white;position:relative;padding:13mm 17mm 16mm;break-after:page}section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:9.3pt;color:#517283;letter-spacing:.25pt}
+header{border-bottom:1px solid #a2bdcb;padding-bottom:3mm}header b{font-size:12.5pt;color:#08726f}footer{position:absolute;bottom:10mm;left:17mm;right:17mm;padding-top:2.8mm;border-top:1px solid #c3d7dc}
+h1,h2,p,figure{margin:0}h1{font-size:21pt;letter-spacing:-.2pt;color:#10364c;margin:6mm 0 3mm;line-height:1.45}h2{font-size:13pt;margin:4mm 0 1.6mm;color:#00746c}p{margin-bottom:3mm;text-align:justify}.lead{font-size:12pt;color:#375774}
+a{color:#006d69;text-decoration:none}img{display:block;width:100%;height:auto}figure{margin:4mm 0}figcaption,.small{font-size:9.7pt;color:#506c7e;line-height:1.55;margin-top:2mm}
+aside{border-left:1mm solid #0d8178;background:#eaf6f4;padding:3mm 4mm;font-size:10.8pt;margin-top:4mm}
+table{border-collapse:collapse;width:100%;margin:3mm 0;font-size:10.4pt;line-height:1.53}td,th{padding:2.1mm 2.4mm;text-align:left;vertical-align:top;border-bottom:.2mm solid #d1dfe4}th{background:#10394e;color:white;font-weight:normal}tr:nth-child(odd) td{background:#eff6f7}td:first-child{font-weight:bold;color:#126460;white-space:nowrap}
+code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equation{font:13.4pt/1.55 'Cambria Math',serif;text-align:center;padding:3mm;background:#eff5fa}
+.front{background:linear-gradient(#12374a 0 94mm,#fff 94mm)}.front header{color:#c8e3ef;border-color:#517885}.front header b{color:white}.front h1{font-size:27pt;line-height:1.28;color:white;margin:10mm 0 5mm}.front h1 span{font-size:20pt;color:#8ce1cc}.front .lead{color:#edf7f9;font-size:11.7pt}.front figure{margin:12mm 0 4mm}.front img{border-radius:2mm;box-shadow:0 3px 14px #25485734}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm;margin-top:3mm}.links a{border-bottom:1px solid #d0dfe5;font-size:10.45pt;font-weight:bold;padding:2.2mm 0}.links b{margin-right:3mm;color:#143f5d}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:4mm 0}.two div{padding:3mm 4mm;background:#edf6f5;font-size:10.5pt}.two div+div{background:#f1f5f8}.two b{display:block;font-size:12.2pt;margin-bottom:1mm;color:#086961}
+.scene img{width:93%;margin:auto;border:1px solid #dfebee}.dense td{padding:1.85mm 2mm}.dense h2{margin-top:3.4mm} .bars{padding:2mm 0}.bar{display:flex;height:9mm;overflow:hidden;color:white;font:bold 10pt/9mm Arial,"Microsoft YaHei";text-align:center;margin:1mm 0 2.5mm}.bar div:first-child{background:#04756a}.bar div:nth-child(2){background:#356aa0}.bar div:nth-child(3){background:#98502d}.barhead{display:flex;justify-content:space-between;font-size:10.5pt}
+@media screen{section{margin:10px auto 25px;box-shadow:0 3px 20px #536e8240}}
+body{font-size:11.1pt;line-height:1.66}section h1{margin-top:5mm}h2{margin-top:3.3mm}kbd{font:bold 10pt Consolas;color:#075f60;background:#e5f4f2;padding:.4mm 1.3mm;border-radius:.7mm;white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:10.2pt/1.65 Consolas;background:#10394e;color:#eefbf9;padding:3mm 4mm;margin:2mm 0 3mm}code{overflow-wrap:anywhere}figure img{border:1px solid #d9e6eb;margin:auto;max-height:110mm;object-fit:contain;width:auto;max-width:100%}.front figure{margin:9mm 0 3mm}.front img{max-height:59mm;border:0}.front .links{margin:1mm 0 0;gap:0 5mm}.links a{padding:0.55mm 0;font-size:9.9pt}.links b{margin-right:1.5mm}.front h1{margin:7mm 0 4mm}.front .lead{font-size:11.3pt}.box{font-size:10.6pt;color:#214862;background:#edf5f9;padding:3mm 4mm;margin:3mm 0}b{color:#075f60}.smallfig img{max-height:95mm}.front h1 span{font-size:21pt}.front .links b{font: bold 10pt Consolas}.front{background:linear-gradient(#12374a 0 91mm,#fff 91mm)}.front .links{grid-auto-flow:column;grid-template-rows:repeat(15,1fr)}.front footer b{color:#10394e}.compact td{font-size:10.2pt;padding:1.6mm 2mm}tr{break-inside:avoid}
+.end p{margin-bottom:2mm}.end pre{padding:2mm 4mm;line-height:1.52}.end aside{font-size:10pt}.joint figure img{max-height:102mm}.joint p{margin-bottom:2mm}.joint h2{margin-top:3mm}.joint pre{font-size:9.8pt;line-height:1.5}.joint aside{margin-top:3mm}.joint td{padding:1.65mm 2mm}.joint .small{font-size:9.5pt}.gen{font-size:10.9pt;line-height:1.62}.gen figure img{max-height:94mm}.gen p{margin-bottom:2.3mm}.gen pre{font:9.25pt/1.63 Consolas}.gen h2{margin:3mm 0 1.4mm}.gen td{padding:1.6mm 2mm}.gen aside{margin-top:3mm}.gen .lead{font-size:11.4pt}</style><body><section id="p1" class="front" data-title="Kailong PDF 用户操作手册"><header><b>Kailong PDF　4.0.0rc1</b><span>Windows 桌面版　 /　 中文版</span></header><h1>用户操作手册<br><span>原子对分布函数精修与验证</span></h1>
+<p class="lead">Ctrl+L 自选原子对，Ctrl+J 联合精修 Bragg 与 PDF，Ctrl+B 拟合显式原子盒。第 25–30 页介绍局部配位、三维缺陷与自动化。</p>
+<figure><img src="desktop.png"><figcaption>图 1　单相精修工作台。左侧选择数据，中间比较观测、计算和残差，右侧设置参数，下方查看结果。</figcaption></figure><div class="links"><a href="#p2"><b>02</b> 环境与启动</a><a href="#p3"><b>03</b> 首次精修</a><a href="#p4"><b>04</b> 多源数据导入</a><a href="#p5"><b>05</b> Q 采样与窗函数</a><a href="#p6"><b>06</b> 仪器和探针</a><a href="#p7"><b>07</b> CIF 与参数设置</a><a href="#p8"><b>08</b> 残差与 ATG</a><a href="#p9"><b>09</b> 贝叶斯区间和采样误差</a><a href="#p10"><b>10</b> P2 模型和 ASE</a><a href="#p11"><b>11</b> Mn–O 分峰盲测</a><a href="#p12"><b>12</b> 多谱比较与结果导出</a><a href="#p13"><b>13</b> 命令行和排错</a><a href="#p14"><b>14</b> 人工精修工作台</a><a href="#p15"><b>15</b> 晶胞和原子位点</a><a href="#p16"><b>16</b> 共占位与关联</a><a href="#p17"><b>17</b> 多相拟合与分相曲线</a><a href="#p18"><b>18</b> 留出与参数诊断</a><a href="#p19"><b>19</b> 智能体分步精修</a><a href="#p20"><b>20</b> Bragg + PDF 入门</a><a href="#p21"><b>21</b> 衍射数据与权重</a><a href="#p22"><b>22</b> 尺寸、微应变与相关运动</a><a href="#p23"><b>23</b> 局部结构与结果判读</a><a href="#p24"><b>24</b> 联合精修自动化</a><a href="#p25"><b>25</b> CIF 选块与选壳</a><a href="#p26"><b>26</b> 共享参数与排除</a><a href="#p27"><b>27</b> 配位与有序度</a><a href="#p28"><b>28</b> 三维缺陷建模</a><a href="#p29"><b>29</b> 原子盒与三维近邻</a><a href="#p30"><b>30</b> 脚本与复算</a></div><footer><span>原子对分布函数精修　 /　 用户操作手册</span><b>01　 /　 30</b></footer></section>
+<section id="p2" class="" data-title="安装、启动与环境检查"><header><b>Kailong PDF　4.0.0rc1</b><span>01　 /　 首次使用</span></header><h1>安装、启动与环境检查</h1><p class="lead">程序适用于 Windows 桌面。常规精修使用 GSAS-II 随附的 Python 和晶体学模块。ASE 只在需要建模或微调结构时使用。</p>
+<h2>选择启动方式</h2>
+<table><tr><th>手中的文件</th><th>操作</th><th>正常现象</th></tr>
+<tr><td>Windows 压缩包</td><td>完整解压到可读写的目录，双击 <code>Kailong.exe</code>。</td><td>进入工作台，出现 Ni 合成示例。</td></tr>
+<tr><td>源代码目录</td><td>找到 <code>kailong.py</code> 所在层，双击同级的 <code>kailong.cmd</code>。</td><td>控制台与主窗口一起打开。保留控制台以查看提示。</td></tr></table>
+<p>两种方式均需本机已装 <a href="https://github.com/AdvancedPhotonSource/GSAS-II">GSAS-II</a>。压缩包内不含 Python、GSAS-II 或 ASE。首次启动可能需要建立绘图字体缓存。</p>
+<h2>检查主环境</h2>
+<p>在程序目录的空白处打开 PowerShell，执行以下命令。第一行应包含 4.0.0rc1。核心库及 GSAS-II 应显示 [OK]。</p>
+<pre>.\kailong.cmd --version
+.\kailong.cmd --doctor</pre>
+<p>如果未找到解释器，定位同时包含 <code>python.exe</code>、<code>pythonw.exe</code> 和 <code>GSAS-II</code> 子目录的 App 文件夹。将下面的路径替换成本机实际位置，再在同一窗口启动。</p>
+<pre>$env:KAILONG_GSAS = 'C:\GSAS-II\App'
+.\kailong.cmd --doctor
+.\kailong.cmd</pre>
+<h2>配置可选环境</h2>
+<p>需要 ASE 时，按 <kbd>Ctrl+M</kbd>，点“设置环境”，选择能导入 ASE 的 Python 解释器。也可以在启动前将环境变量 <code>KAILONG_ASE</code> 指向该解释器文件。两个环境可以分开。</p>
+<aside>环境检查会读取随附 Ni 结构。若显示 h5py 缺失，HDF5 相关读取受限。可先用已约化的双列文本完成示例。需要检查整套计算时，按第 13 页执行验证。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>02　 /　 30</b></footer></section>
+<section id="p3" class="" data-title="两分钟完成首次精修"><header><b>Kailong PDF　4.0.0rc1</b><span>02　 /　 Ni 示例</span></header><h1>两分钟完成首次精修</h1><p class="lead">目标是把初始 CIF 中的晶格常数 3.510 Å 调整到信号生成值 3.55212 Å 附近。示例包含噪声和四个有意加入的异常点。</p>
+<h2>1　建立和保存第一条记录</h2>
+<p>默认打开 Ni 合成示例。若当前已有其他工程，在“数据”中选择“添加 Ni 模拟谱”。检查左侧当前组和顶部标题。按 <kbd>Ctrl+S</kbd>，在自己的工作目录保存 <code>Ni-check.klproj</code>。</p>
+<h2>2　只计算一次，再释放参数</h2>
+<p>右侧应为 Q = 0.75–20 Å⁻¹，r = 1.50–16.00 Å，矩形窗。保留四个参数的勾选和默认初值。按 <kbd>F5</kbd> 预览曲线，再按 <kbd>F9</kbd> 开始精修。等到顶部显示“精修完成”，查看下方“结果概览”。</p>
+<table><tr><th>核对项</th><th>模拟设定</th><th>本次精修</th><th>读法</th></tr>
+<tr><td>晶格常数 a</td><td>3.55212 Å</td><td>3.55211 Å</td><td>观察峰位能否整体对齐。</td></tr>
+<tr><td>配对 σ</td><td>0.08500 Å</td><td>0.08505 Å</td><td>统一的有效展宽。</td></tr>
+<tr><td>Qdamp</td><td>0.03200 Å⁻¹</td><td>0.03195 Å⁻¹</td><td>远距离振幅的衰减。</td></tr>
+<tr><td>等权 Rw</td><td>随噪声变化</td><td>2.3118%</td><td>全部评价点计入残差。</td></tr></table>
+<h2>3　查看异常点和历史</h2>
+<p>勾选“差值”，框选橙色残差中的尖峰。按 <kbd>Ctrl+0</kbd> 恢复范围。下方依次查看“参数明细”“计算历史”和“运行日志”。此例中四个强降权点仍保留在原始观测和最终 Rw 中。</p>
+<h2>4　导出并复核</h2>
+<p>回到 F9 记录，按 <kbd>Ctrl+E</kbd> 导出 CSV，再次保存。用 <kbd>Ctrl+O</kbd> 重新打开工程，核对曲线、参数和历史。导出全部附件的方法见第 12 页。</p>
+<aside>此例检验数值流程能否找回已知输入。实验数据可能含多相、各向异性、背景及仪器误差。不能把 2.31% 作为实测样品的统一验收线。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>03　 /　 30</b></footer></section>
+<section id="p4" class="" data-title="把散射数据和 CIF 加入工程"><header><b>Kailong PDF　4.0.0rc1</b><span>03　 /　 多源导入</span></header><h1>把散射数据和 CIF 加入工程</h1><p class="lead">先确定纵坐标代表的物理量。文件扩展名只提供读取线索，直接用于结构精修的输入是约化后的 G(r)，或可变换的 S(Q)、F(Q)。</p>
+<figure><img src="import.png"><figcaption>图 2　按 Ctrl+I 打开多源数据导入，选择 example/synthetic_Ni.fq。图中尚未关联 CIF。</figcaption></figure>
+<h2>从一条未加窗的 F(Q) 开始</h2>
+<p><b>① 选择文件。</b> 按 <kbd>Ctrl+N</kbd> 新建工程，按 <kbd>Ctrl+I</kbd>。点“选择文件”，或把一条谱和一个 CIF 一起拖入窗口。多列或多帧数据需逐项确认横轴、信号列及当前帧。</p>
+<p><b>② 核实单位。</b> 此例选“X 射线 / 同步辐射”、Q (Å⁻¹)、F(Q)。确认显示 4 001 个点，范围 0.75–20 Å⁻¹。采用矩形窗，r 取 1.5–16 Å。</p>
+<p><b>③ 关联结构。</b> 在“结构 CIF”中浏览至 <code>example/synthetic_Ni.cif</code>，点“转换预览”。确认横坐标已变为 r，再点“加入工程”。修改任一输入条件后需更新预览。</p>
+<aside>此 F(Q) 练习文件没有叠加实空间阻尼、随机噪声和离群点。第 3 页的结果来自配套 .gr 文件。练习时要核对所选输入。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>04　 /　 30</b></footer></section>
+<section id="p5" class="compact" data-title="核对坐标、采样与窗函数"><header><b>Kailong PDF　4.0.0rc1</b><span>04　 /　 从 Q 到 r</span></header><h1>核对坐标、采样与窗函数</h1><p class="lead">对未加窗的 S(Q)，程序先计算 F(Q) = Q[S(Q) − 1]。随后对选定区间施加窗函数 W(Q)，进行有限区间正弦变换。</p>
+<figure class="smallfig"><img src="fq.png"><figcaption>图 3　将 Ni 倒空间练习谱改为 Lorch 窗。切换到 F(Q)，比较原始 F(Q) 与 W(Q) F(Q)，按 Ctrl+T 检查数值。</figcaption></figure>
+<table><tr><th>输入</th><th>正确操作</th></tr>
+<tr><td>G(r) 与 g(r)</td><td>G(r) 使用原始 Q 区间和原窗匹配模型。小写 g(r) 需用原子数密度转换为 G(r) = 4πrρ₀[g(r)−1]。</td></tr>
+<tr><td>Q 与 F(Q)</td><td>Q 区间始终以 Å⁻¹ 填写。Q 与 F(Q) 独立识别单位。明确标为 nm⁻¹ 的 F(Q) 数值乘 0.1，未标注时应已为 Å⁻¹。</td></tr>
+<tr><td>采样缺口</td><td>傅里叶变换至少需 8 个有效实测 Q 点。最大间距 ΔQ ≤ π/r<sub>max</sub>。遇到缺口可核实采集数据或缩小 r 上限。</td></tr></table>
+<p>矩形窗保留截止点前的信号，可能产生较明显的截断振荡。余弦或 Lorch 窗减弱高 Q 成分，可能使峰变宽。比较处理窗时固定结构、r 区间和评价方法。</p>
+<aside>已有 G(r) 时，改窗只影响计算模型。真正重新加窗需原始未加窗 S(Q) 或 F(Q)。π/Qmax 是特征尺度，不能据此直接判定两峰可分。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>05　 /　 30</b></footer></section>
+<section id="p6" class="" data-title="原始数据可以处理到哪一步"><header><b>Kailong PDF　4.0.0rc1</b><span>05　 /　 仪器与探针</span></header><h1>原始数据可以处理到哪一步</h1><p class="lead">导入后先检查原始曲线。若纵轴仍为计数或强度，请按实验站的标准流程完成校正与归一化，再回到第 4 页。</p>
+<table><tr><th>数据来源</th><th>导入后要核对的内容</th><th>可用结果及限制</th></tr>
+<tr><td>实验室 XRD</td><td>横轴为 2θ 时填写波长 λ。检查角度为度，布拉格角 θ 为横轴的一半。</td><td>Q = 4π sin θ / λ。坐标转换后仍为强度，需要正确的总散射约化。</td></tr>
+<tr><td>同步辐射图像</td><td>核对束心、像素尺寸、样品到探测器距离、波长及单位。束心原点在左上角。</td><td>简化平面几何用于积分预览。倾角、几何畸变和掩膜应优先使用实验站标定处理。</td></tr>
+<tr><td>中子 TOF</td><td>按实际 Bank 和标定文件确认 DIFC、DIFA 与零点。不可借用其他 Bank 的系数。</td><td>核散射权重使用相干散射长度。须检查吸收、非相干背景等校正，D 单独处理。</td></tr>
+<tr><td>NeXus / HDF5</td><td>核对信号通道、坐标单位和帧号。比对文件声明的轴与显示点数。</td><td>事件流需先聚焦为直方图。遇到不支持的结构可先导出含单位的表格。</td></tr>
+<tr><td>电子散射</td><td>导入已约化数据时明确选电子探针。</td><td>使用运动学近似。强动力学多重散射会限制定量解释。</td></tr></table>
+<h2>GPPD Bank 2 的相对处理</h2>
+<p>选择可识别的 Bank 2 文件。若横轴为飞行时间，载入匹配的 .prm 或 .iparm 文件，或填入实测标定系数。检查实际 Q 范围，转换预览后再确认是否加入工程。</p>
+<p>程序在重采样前核对原始 Q 缺口。出现越界提示时应检查标定和可用区间。以相对方式处理时，保存输出中的 G* 标记及来源设置。</p>
+<h2>从原始计数过渡到精修</h2><p>保存当前强度和标定参数。向实验站核对空容器、背景、标准样及归一化方案，取得已约化的 S(Q)、F(Q) 或 G(r)。文件若只有计数，保留纵轴为强度。不要通过强制选择 F(Q) 跳过校正。</p><aside>相对 G* 适于同批、同处理条件的比较。涉及绝对配位数、占位或组分时，应另取规范校正后的总散射数据和必要的外部约束。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>06　 /　 30</b></footer></section>
+<section id="p7" class="compact" data-title="检查结构并设置精修参数"><header><b>Kailong PDF　4.0.0rc1</b><span>06　 /　 CIF 与约束</span></header><h1>检查结构并设置精修参数</h1><p class="lead">在“数据”菜单添加 P2 中子模拟谱。按 <kbd>Ctrl+K</kbd> 查看晶胞，左键拖动旋转，滚轮缩放。单击模型中的原子或坐标表中的行，核对元素、位点及占位。</p>
+<figure class="smallfig"><img src="structure.png"><figcaption>图 4　P2 示例的晶体结构。Mg 和 Mn 共享过渡金属位。晶胞边界的等效原子需按对称性计数。</figcaption></figure>
+<h2>右侧“结构与峰形”怎样填</h2>
+<p>勾选表示参与精修，取消勾选后应明确填写固定值。释放的参数可保留自动初值。按 <kbd>F5</kbd> 检查初始对齐，随后用 <kbd>F9</kbd> 精修。</p>
+<table><tr><th>参数</th><th>作用</th><th>建议先检查什么</th></tr>
+<tr><td>晶格比例 s</td><td>等比调节 a、b、c。</td><td>峰位整体偏移时检查原始 CIF、探针和横坐标。</td></tr>
+<tr><td>配对 σ</td><td>统一的配对展宽，单位 Å。</td><td>先核对窗函数和仪器展宽。避免直接归为局部键长分布。</td></tr>
+<tr><td>Qdamp</td><td>控制随 r 的阻尼，单位 Å⁻¹。</td><td>与尺度耦合时优先使用同条件标准样约束。</td></tr>
+<tr><td>强度尺度</td><td>匹配整体幅值。</td><td>量级异常时检查归一化和探针。勾选后自动匹配。</td></tr></table>
+<aside>常规 F9 保持晶胞轴比、分数坐标和占位不变。请按 <kbd>Ctrl+R</kbd> 逐项调整晶胞和位点，见<a href="#p14">第 14 页</a>。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>07　 /　 30</b></footer></section>
+<section id="p8" class="" data-title="判断一次精修是否可信"><header><b>Kailong PDF　4.0.0rc1</b><span>07　 /　 残差与导数</span></header><h1>判断一次精修是否可信</h1><p class="lead">拟合结束后先检查残差集中在哪些区段，再查参数是否触边。比较不同方案时，要保证观测谱、评价点、Q 区间、窗和权重口径一致。</p>
+<div class="equation">Rw = 100 × ‖G<sub>obs</sub> − G<sub>calc</sub>‖₂ / ‖G<sub>obs</sub>‖₂　(%)</div>
+<p class="small">主窗口显示等权全点评价值。参数优化可对异常点降权。使用不同分母或误差权重的其他软件与此处数值可能不同。</p>
+<h2>从图形异常定位原因</h2>
+<table><tr><th>残差表现</th><th>优先排查</th><th>怎样验证</th></tr>
+<tr><td>峰位误差随 r 放大</td><td>晶格、坐标换算和仪器标定。</td><td>对照标准样，并比较固定与释放 s 的两条历史记录。</td></tr>
+<tr><td>峰旁呈正负成对</td><td>峰位或峰形未对齐，可能有重叠贡献。</td><td>检查局部与中程能否由同一模型解释。</td></tr>
+<tr><td>几处尖锐孤点</td><td>数据异常、毛刺或坏点。</td><td>核对原谱及权重表。保留原始点与处理记录。</td></tr>
+<tr><td>高 r 振幅不匹配</td><td>阻尼、粒径效应及归一化。</td><td>用独立标准样限制仪器项，观察残差是否成段消失。</td></tr>
+<tr><td>触边或参数漂移</td><td>模型自由度与数据不匹配。</td><td>固定有外部证据的参数，改变起点再试，保留两次结果。</td></tr></table>
+<h2>检查算术张量几何（ATG）参与的步骤</h2>
+<p>在 F9 结果上按 <kbd>Shift+F4</kbd>，选择“算术张量几何”并点“运行分析”。首先查看上次精修的导数计算记录。确认末轮使用完整导数，再切换后续视图考察独立变换近似。</p>
+<p>初期计算可缩减部分共享 Q 索引。接受试步时评估完整正演残差。导出 <code>atg_steps.json</code> 可检查各步保留项和秩界。若需要与全量路径对照，使用第 10 页的成对结果。</p>
+<aside>索引比例只描述计算中保留了多少求和项。模型自由度变化、算法近似与实验分辨率是三个独立问题。比较 Rw 时还应检查参数数目和留出表现。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>08　 /　 30</b></footer></section>
+<section id="p9" class="compact" data-title="读取贝叶斯区间与采样误差"><header><b>Kailong PDF　4.0.0rc1</b><span>08　 /　 高级分析</span></header><h1>读取贝叶斯区间与采样误差</h1><p class="lead">选择第 3 页的常规 Ni 精修记录。按 <kbd>F4</kbd> 选择“贝叶斯采样”。每链保留 2 000 步，种子 2026。点“运行分析”，从下方列表切换到晶格比例的后验分布。</p>
+<figure class="smallfig"><img src="bayes.png"><figcaption>图 5　四链共保留 8 000 个状态。绿色为 95% 条件区间，橙线为中位数。切回轨迹图检查链间重叠。</figcaption></figure>
+<table><tr><th>输出</th><th>本例晶格比例</th><th>解释与建议</th></tr>
+<tr><td>中位数与区间</td><td>1.01198<br>1.01190–1.01207</td><td>表示给定模型和误差假设的参数分布。用原晶格常数相乘可换算成 a 的区间。</td></tr>
+<tr><td>改进 R̂</td><td>1.00493</td><td>秩归一化和折叠分链值取大者。达到 1.01 时检查链间漂移。</td></tr>
+<tr><td>主体 / 尾部 ESS</td><td>644 / 911</td><td>四链各项建议至少 400。尾部检查 5% 和 95% 分位，取较小值。</td></tr>
+<tr><td>均值 MCSE</td><td>1.80 × 10⁻⁶</td><td>后验均值的数值抽样误差。与后验分布的标准差分开报告。</td></tr></table>
+<p>点“导出全部”，检查 <code>posterior.csv</code> 的 <code>diagnostic_status</code>。轨迹停滞先查约束、初值与模型。仅有效样本数偏低时，可延长采样、换种子复核。</p>
+<aside>仅采样释放的晶格比例、配对宽度与 Qdamp。实验标定和模型选择误差未进入这些条件区间。尾部 ESS 不能直接表示 95% 等尾区间端点的精度。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>09　 /　 30</b></footer></section>
+<section id="p10" class="" data-title="P2 中子模型与 ASE 微调"><header><b>Kailong PDF　4.0.0rc1</b><span>09　 /　 局部结构</span></header><h1>P2 中子模型与 ASE 微调</h1><p class="lead">在“数据”中添加 P2 中子模拟谱，保留 Q = 1–21 Å⁻¹、r = 1.50–15.00 Å 和 Lorch 窗。按 F9 建立基线，再按 <kbd>Shift+F9</kbd>。保留默认面内排列和 80% 秩保底，点“运行分析”。</p>
+<figure class="smallfig"><img src="p2.png"><figcaption>图 6　P2 中子对照。下方切换全段、三处留出、残差与秩轨迹。专用模型单独设置参数。</figcaption></figure>
+<h2>按同一模型比较全量导数和 ATG</h2>
+<p>点“导出全部”，在 <code>parameters.csv</code> 中筛选 <code>full</code>。面内模型 <code>local_exact</code> 与 <code>local_atg</code> 的 Rw 均约 1.0273%。后者回收 R1 = 1.9099 Å，R2 = 2.0596 Å，生成值分别为 1.91 和 2.06 Å。</p>
+<p>切换约 5 Å、中程和约 10 Å 的留出图。检查未参加拟合的点。比较 10 Å 附近时，训练剔除 9.2–11.8 Å，只在 9.5–11.5 Å 评价，不再调整尺度。</p>
+<h2>用 ASE 创建或微调 CIF</h2>
+<p><kbd>Ctrl+M</kbd> 连接 ASE，填写晶胞和占位，点“生成预览”并导出 CIF。对于匹配的 P2 相，按 <kbd>Ctrl+F9</kbd> 设置 a、c、氧 z 的允许变化，填 0 可固定。运行后点“新建对照组”，按 F9 独立复算。该步骤只调整几何参数。</p>
+<aside>专项使用 Na₀.₆₇Mg₀.₂₅Mn₀.₇₅O₂ 模型。R1、R2 分别对应 Mn–O 与 Mg–O。本例只验证同类模型的参数回收，不能作为两组 Mn–O 的证据。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>10　 /　 30</b></footer></section>
+<section id="p11" class="" data-title="检验 Mn–O 是否可分"><header><b>Kailong PDF　4.0.0rc1</b><span>10　 /　 注入回收</span></header><h1>检验 Mn–O 是否可分</h1><p class="lead">在一条已完成 F9 的含 Mn 和 O 的谱上，打开“分析”中的“Mn–O 盲测”。先检查谱是否满足有限 Q 模型的输入条件。</p>
+<table><tr><th>项目</th><th>要求及原因</th></tr>
+<tr><td>实空间</td><td>覆盖 1.50–3.25 Å，采样步长不超过 π/Qmax。保留足够的第一壳外残差供噪声估计。</td></tr>
+<tr><td>倒空间</td><td>Qmax 至少 15 Å⁻¹，Q 跨度至少 10 Å⁻¹。沿用实际探针、Q 窗和对应 CIF。</td></tr>
+<tr><td>模拟设置</td><td>建议从默认每档 300 次、种子 2026 开始。少于 115 次，即使零误报也无法通过当前上界要求。</td></tr></table>
+<h2>先读候选，再读检出能力</h2>
+<p><b>① 候选模型。</b> 点“运行分析”，比较可展宽单峰、等权双峰、连续分布。含 Mg 时还应检查相反符号或重叠的 Mg–O 项。候选双峰间距只是待检验的数值。</p>
+<p><b>② 分裂注入与回收。</b> 切换到第二张图。程序在 0.02–0.32 Å 范围内模拟 16 档非零间距。回收成功须判为双峰，且估计误差不超过 0.04 Å。</p>
+<p><b>③ 导出判定依据。</b> 图中的区间描述各档。最终判定读取 <code>metrics.json</code> 的 <code>simultaneous</code>。两种空白的误报上界均须 ≤ 5%，从候选阈值到最大间距的连续回收下界须 ≥ 80%，至少两档。若阈值为空，应报告“当前条件下未确认”。</p>
+<div class="two"><div><b>单峰控制</b>拟合得到 0.02 Å 的双峰候选。连续分布空白上界 5.27%，未确认分裂。</div><div><b>双峰控制</b>注入 0.22 Å，回收 0.22 Å。本例条件检出阈值为 0.18 Å。</div></div>
+<p class="small">两个控制来自 <code>--verify</code> 的独立合成信号，每档 150 次，Q = 1.5–25 Å⁻¹，余弦窗。不能把所得阈值套用到 P2 示例或实验谱。</p>
+<aside>未确认分裂时可在相同实验和处理条件下比较有效中心、展宽和差分曲线，明确 Mg–O 重叠与窗效应。结论限于可观测差异，保留多种结构解释。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>11　 /　 30</b></footer></section>
+<section id="p12" class="compact" data-title="多谱比较、保存与交付"><header><b>Kailong PDF　4.0.0rc1</b><span>11　 /　 工程管理</span></header><h1>多谱比较、保存与交付</h1><p class="lead">同一工程可以保留多条单相数据及各自的计算历史。需要比较不同处理条件时，应先写清哪些原始谱独立、哪些参数可以共享。</p>
+<h2>多条 PDF 之间的联合分析</h2>
+<p>逐条导入至少两条可比原始谱，分别完成常规 F9，检查各自的探针和结构模型。按 <kbd>F4</kbd> 进入“多谱联合精修”，点“选择数据组”，至少勾选两组并包含当前组。</p>
+<div class="two"><div><b>同系列</b>适用于有共享晶格依据的系列数据。先核实相、晶胞定义及单位一致，检查联合约束是否引入系统偏差。</div><div><b>同样品多探针</b>仅在样品和状态匹配时共享局部键长修正。分别检查每种探针的残差，避免只看合并结果。</div></div>
+<p>同一份原始谱重复加窗不构成独立样品。高斯过程和小波可定位有结构的残差。超胞、逆蒙特卡洛或条件扩散生成的构型需多起点检验，不能据单个最优构型确认原子排列。</p>
+<h2>将结果带回工作目录</h2>
+<table><tr><th>入口</th><th>输出及复核重点</th></tr>
+<tr><td>Ctrl+S / Ctrl+Shift+S</td><td>保存或另存 .klproj。文件内含数据、CIF、设置和历史。打开旧单相工程时建议另存新版副本。</td></tr>
+<tr><td>Ctrl+E</td><td>导出当前视图 CSV。若需 Q、F(Q) 和加窗后的 F(Q)，先切换到 F(Q) 视图。</td></tr>
+<tr><td>导出 → 当前图谱</td><td>保存 PNG 或 SVG。确认显示区间、残差及单位，保留原始数值表。</td></tr>
+<tr><td>导出 → 完整计算结果</td><td>保留 <code>userfit.csv</code>、权重、分段残差、<code>source.json</code>、<code>settings.json</code>、输入和 <code>refined_P1.cif</code>。</td></tr>
+<tr><td>高级分析 → 导出全部</td><td>导出当前分析的曲线、参数、指标和设置。切换模型或重新计算前，先保存需要比较的记录。</td></tr></table>
+<aside>复核报告至少列出版本、原始数据来源、探针、CIF、Q 与 r 区间、窗、固定和释放参数、评价口径、触边情况和未通过的检查。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>12　 /　 30</b></footer></section>
+<section id="p13" class="compact end" data-title="命令行复现与快速排错"><header><b>Kailong PDF　4.0.0rc1</b><span>12　 /　 技术参考</span></header><h1>命令行复现与快速排错</h1><p class="lead">在程序目录打开 PowerShell。每次指定新目录，程序会写入可重开的工程、摘要与完整曲线。</p>
+<pre>.\kailong.cmd fit --demo ni --analysis bayes --out output/ni
+.\kailong.cmd fit --demo p2 --analysis p2core --out output/p2</pre>
+<p>使用自己的双列文本时，第一列为 r（Å），第二列为约化 G(r)。以下命令使用随附文件演示所有必填项。相对数据应另加 <code>--relative</code>。</p>
+<pre>.\kailong.cmd fit --gr example/synthetic_Ni.gr &#96;
+  --cif example/synthetic_Ni.cif --probe xray &#96;
+  --qmin 0.75 --qmax 20 --rmin 1.5 --rmax 16 &#96;
+  --window rectangle --out output/ni-text</pre>
+<p class="small">反引号是 PowerShell 续行符，后面不要加空格。查看其他参数可执行 <code>.\kailong.cmd fit --help</code>。</p>
+<h2>遇到问题时</h2>
+<table><tr><th>现象</th><th>检查和处理</th></tr>
+<tr><td>没有启动窗口</td><td>用 .cmd 启动查看错误，在同一终端运行 <code>--doctor</code>。确认使用了正确的 GSAS-II App 目录。</td></tr>
+<tr><td>无法加入工程</td><td>检查是否仍为强度、坐标单位是否正确，选择匹配 CIF 并更新转换预览。仅对已校正的信号勾选确认。</td></tr>
+<tr><td>精修或高级分析不可用</td><td>检查选择的数据组、有效点数、修改后的状态和 F9 记录。常规拟合区间至少需 25 个有效且不同的 r 点。</td></tr>
+<tr><td>P2 或盲测提示不匹配</td><td>核查探针、占位、CIF、区间和采样间隔。切勿为满足输入条件人为改动原始 Q 上限。</td></tr>
+<tr><td>找不到之前的结果</td><td>核对当前数据组、计算历史和高级分析类型。F6、F7 恢复侧栏，F8 切换专注模式。</td></tr></table>
+<h2>运行本地验收</h2>
+<p>执行 <code>.\kailong.cmd --verify</code> 复算合成控制。源代码包还支持 <code>--test</code> 与 <code>--ui-test</code> 检查单元测试和桌面交互。反馈时附版本、步骤和合成复现数据。</p>
+<aside>F1 打开快速入门，Ctrl+F1 打开本手册。公式与文献见“帮助”中的“方法与验证 PDF”。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>13　 /　 30</b></footer></section>
+<section id="p14" class="dense" data-title="进入人工精修工作台"><header><b>Kailong PDF　4.0.0rc1</b><span>13　 /　 参数表与历史</span></header><h1>进入人工精修工作台</h1><p class="lead">选择“数据 → 添加 P2 中子模拟谱”，按 <kbd>Ctrl+R</kbd> 或点顶部“人工精修”。开始练习时先核对左侧晶相和窗口标题中的探针。</p>
+<figure class="smallfig"><img src="manual-editor.png"><figcaption>图 7　P2 合成结构的参数表。左侧按晶相和参数类型筛选，表格末列给出关联或对称性限制。</figcaption></figure>
+<h2>第一轮只调整少量参数</h2>
+<p>在“全部参数”中清空筛选，点“固定可调项”。回到“晶胞与峰形”，勾选强度尺度和独立晶轴。点初值、下限或上限单元格编辑，可输入小数或 1/3。红色提示需要先修正，点“撤销”可退回上一步。</p>
+<div class="two"><div><b>预览 F5</b>对当前数值计算一次曲线。观察峰位和幅度，检查参数改动方向。预览不执行参数优化。</div><div><b>精修 F9</b>只优化已勾选的独立参数。查看下方“参数明细”和“计算历史”，核对收敛状态与边界。</div></div>
+<h2>继续或返回</h2>
+<p>右侧点“采用结果”再按 Ctrl+R，或在参数表内点“采用上次结果”。“仅应用”保存设置，等待下一次计算。“切回常规”恢复原始单相 CIF，已计算记录保留。用 Ctrl+S 保存工程。</p><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>14　 /　 30</b></footer></section>
+<section id="p15" class="" data-title="按结构依据逐项放开参数"><header><b>Kailong PDF　4.0.0rc1</b><span>14　 /　 晶胞与位点</span></header><h1>按结构依据逐项放开参数</h1><p class="lead">以 P2 合成结构为例。先修尺度和峰位，之后检查氧位点与峰宽，最后才评估占位。每轮采用上一轮的结果，只改变一组假设。</p>
+<table><tr><th>阶段</th><th>编辑方法</th><th>判断依据</th></tr>
+<tr><td>01　尺度</td><td>固定结构，释放 p1.scale。按 F5，再按 F9。</td><td>尺度接近零时，核对探针、相模型和归一化。</td></tr>
+<tr><td>02　晶胞</td><td>六方结构释放 a、c。b 随 a 变化，α、β、γ 保持晶系要求。</td><td>对比近程和远程峰位。一般三斜晶胞可独立调整三轴和三角。</td></tr>
+<tr><td>03　坐标</td><td>在“分数坐标”里搜 O1。仅勾选允许变化的 z 并设置小范围。</td><td>特殊位点的 x、y 受空间群限制。按本轮 CIF 检查相邻距离。</td></tr>
+<tr><td>04　位移</td><td>固定该相的 σ，再试位点 Uiso。可先设置同值关联，随后分开。</td><td>Uiso ≥ 0，单位为 Å²。比较触边、强相关和预留区间预测。</td></tr>
+<tr><td>05　占位</td><td>只在有化学依据时释放，设置合理区间与互补关系。</td><td>元素散射权重接近时，降低 Rw 也可能无法区分元素分布。</td></tr></table>
+<h2>为什么不能同时放开所有峰宽项</h2>
+<div class="equation">σ²<sub>ij, eff</sub> = σ²<sub>phase</sub> + U<sub>iso, i</sub> + U<sub>iso, j</sub></div>
+<p>模型以独立各向同性位移近似一对原子的展宽。对所有 Uiso 增加同一个量，并从相宽度的平方中减去两倍该量，所有有效宽度都保持不变。两组变量一起放开会产生不可辨识的方向。</p>
+<h2>遇到锁定项时</h2>
+<p>先读末列，再查看“关联与对称性”。晶系约束、共占坐标和特殊位置由 CIF 决定。遇到不能独立参数化的坐标，应核查 CIF 的空间群和位置定义。显式降低对称性需要结构依据，并应保留原模型对照。</p>
+<aside>人工模式使用 Uiso。各向异性位移张量、任意非线性约束和仪器全谱精修不在此参数表的范围内。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>15　 /　 30</b></footer></section>
+<section id="p16" class="dense" data-title="为共占位和跨相参数设置关联"><header><b>Kailong PDF　4.0.0rc1</b><span>15　 /　 约束与边界</span></header><h1>为共占位和跨相参数设置关联</h1><p class="lead">在“占位率”里选中要随动的目标行，点“设置关联”。选来源参数并填系数与常数。目标的精修勾选随关联关闭，数值由来源确定。</p>
+<figure class="smallfig"><img src="manual-occupancy.png"><figcaption>图 8　示例将 Mn1 初值改为 0.78，Mg1 自动变为 0.22。不同 CIF 的来源与目标顺序可能相反。</figcaption></figure>
+<div class="equation">目标值 = 系数 × 来源值 + 常数</div>
+<table><tr><th>情形</th><th>系数与常数</th><th>适用条件</th></tr>
+<tr><td>Mg = 1 − Mn</td><td>−1，1</td><td>二元满占晶位。Mn 在 0.75–0.85 时，Mg 在 0.15–0.25。</td></tr>
+<tr><td>Na2 = 0.67 − Na1</td><td>−1，0.67</td><td>两个位点对化学式等权，且已知 Na 总量。多重性不同时须换算。</td></tr>
+<tr><td>共用 Uiso</td><td>1，0</td><td>点“同值”。也可选择其他相的来源参数，前提是有共享依据。</td></tr></table>
+<p>只有来源需要勾选。程序合并上下界并检查循环关联、矛盾边界和共占总量。“解除关联”用于可编辑的自定义关系。导出 JSON 可在另一工程中重复使用结构、约束和求解设置。</p>
+<aside>允许空位时，先核对 CIF 的实际占位和。强制和为 1 会排除空位模型。相对 G* 的占位结果还依赖尺度和散射归一化。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>16　 /　 30</b></footer></section>
+<section id="p17" class="dense" data-title="用 Ni + Fe 检查多相拟合"><header><b>Kailong PDF　4.0.0rc1</b><span>16　 /　 双相合成对照</span></header><h1>用 Ni + Fe 检查多相拟合</h1><p class="lead">选择“数据 → 添加 Ni + Fe 双相模拟谱”。按 F5 观察初始偏差，保留预置勾选，按 F9 运行。选择“参数明细”，分别检查 p1 和 p2。</p>
+<figure class="smallfig"><img src="manual-mix.png"><figcaption>图 9　同一条模拟谱中的两相贡献。总计算值为两条分相曲线逐点之和，残差为观测减总计算。</figcaption></figure>
+<table><tr><th>模拟组分</th><th>生成时的 a</th><th>参考回收值</th><th>生成尺度</th></tr>
+<tr><td>p1 · FCC Ni</td><td>3.55212 Å</td><td>3.55211 Å</td><td>0.72</td></tr>
+<tr><td>p2 · BCC Fe</td><td>2.87500 Å</td><td>2.87498 Å</td><td>0.38</td></tr></table>
+<p>该谱由常规内核叠加并加入随机噪声，参考 Rw 约 0.6404%。使用相近正演模型的测试可检查程序能否回收已知值。实验精度还取决于数据校正和相模型。</p>
+<h2>替换为自己的数据</h2>
+<p>按 Ctrl+I 导入谱和第一相 CIF。按 Ctrl+R，点左侧“添加 CIF”。先释放各相尺度，随后分别释放各相晶胞和峰宽。记录支持第二相的独立依据，比较加入前后的残差和留出表现。移除晶相前解除指向它的自定义关联。</p>
+<aside>各相采用非负独立尺度和配对 σ，共用 Qdamp。尺度受散射对比与归一化影响，不能直接换算成质量分数。模型未包含相间原子对。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>17　 /　 30</b></footer></section>
+<section id="p18" class="" data-title="用留出区间检验新增参数"><header><b>Kailong PDF　4.0.0rc1</b><span>17　 /　 求解与可信度</span></header><h1>用留出区间检验新增参数</h1><p class="lead">同一条谱的参数越多，训练区残差通常越容易下降。先划出拟合时不可见的区间，再比较两个模型在该区间的预测。</p>
+<h2>做一次配对比较</h2>
+<p><b>1　建立对照。</b>在参数表底部“留出 r (Å)”输入 <code>9.2-11.8</code>。多个区间以逗号分隔。选定相同的 Q、r、窗和损失函数。从尚未使用该区间的初值出发，运行基础模型并保存。</p>
+<p><b>2　增加一种自由度。</b>采用上述训练结果，释放目标参数，再按 F9。检查曲线上的阴影区。分别读取训练、留出和全段 Rw。对比不同模型时使用同一批评价点。</p>
+<p><b>3　排除数值影响。</b>将 ATG 保底设为 100%，从相同起点再跑。低于 100% 时仅早期导数允许压缩，最终使用完整导数。异常点明显时可试“稳健 soft-L1”，同时保留普通最小二乘对照。</p>
+<div class="equation">Rw = 100% × ‖G<sub>obs</sub> − G<sub>calc</sub>‖₂ / ‖G<sub>obs</sub>‖₂</div>
+<p class="small">各区间分别按其观测范数归一化。稳健损失改变求解目标，显示值始终为等权残差比。相邻 r 点受有限 Q 相关，留出检验不能替代独立实验。</p>
+<h2>F4 检查参数与不确定性</h2>
+<table><tr><th>信号</th><th>含义和处理</th></tr>
+<tr><td>触边或未收敛</td><td>检查初值、物理边界和计算上限。记录触边参数，验证其固定后是否改变结论。</td></tr>
+<tr><td>参数辨识度</td><td>检查训练区完整导数的归一化奇异值。秩低于自由项数时固定或关联冗余项。方向余弦绝对值超过 0.98 的参数对需复核。</td></tr>
+<tr><td>贝叶斯采样</td><td>人工模式在收敛点局部线性化，在接近 π/Qmax 间距的训练点上做四链有界切片采样。读取第 9 页介绍的诊断量。秩亏、训练点不足或未收敛时停止。</td></tr></table>
+<p>每轮沿各独立参数在可行切片内更新。独立阻尼按 Qdamp² 展开，切片仍对 Qdamp 均匀抽样。更新率接近 100% 时也要检查 R̂ 和有效样本量。</p><aside>条件区间取决于模型和边界。该局部近似无法可靠描述远离最优点的多峰后验。分相的辨识度、仪器校正和背景误差仍需独立评估。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>18　 /　 30</b></footer></section>
+<section id="p19" class="end compact" data-title="让脚本或智能体接手精修"><header><b>Kailong PDF　4.0.0rc1</b><span>18　 /　 命令行与 JSON</span></header><h1>让脚本或智能体接手精修</h1><p class="lead">具备本机程序执行和文件访问权限的智能体，可以读取参数表、选择自由项、检查约束并运行精修。桌面与命令行使用相同的计算内核。</p>
+<h2>在程序目录的 PowerShell 中运行</h2>
+<p>以下命令逐行执行。示例输出目录须尚未创建。第二轮自动沿用第一轮结果和工程历史。路径有空格时请加双引号。</p>
+<pre>.\kailong.cmd manual init --demo p2 --out model
+.\kailong.cmd manual validate --config model/config.json --only p1.scale p1.a p1.c
+.\kailong.cmd manual run --config model/config.json --only p1.scale p1.a p1.c --out cell
+.\kailong.cmd manual run --config cell/config.json --only p1.scale p1.a p1.c p1.O1.z --out oxygen</pre>
+<p>打开 <code>oxygen/project.klproj</code> 核对两轮记录。使用实验工程时，先执行 <code>.\kailong.cmd manual inspect --project sample.klproj</code>，再把第一条中的 <code>--demo p2</code> 换成 <code>--project sample.klproj --group 1</code>。组号从 1 起，变量名以实际 CIF 生成的键为准。</p>
+<h2>限定智能体允许改动的范围</h2>
+<table><tr><th>选项</th><th>用途</th></tr>
+<tr><td>--only / --freeze-all</td><td>只释放列出的独立参数，或固定全部。另用 --set p1.a=2.91 指定初值。</td></tr>
+<tr><td>--patch edits.json</td><td>局部修改值、上下界、精修状态与关联。先运行 validate 读取实际独立变量和训练点数。</td></tr>
+<tr><td>--add-phase file.cif</td><td>加入新相。用 --preview 先检查一次，再在新目录执行正式精修。</td></tr>
+<tr><td>--exclude 9.2 11.8</td><td>设置留出区间。--capacity 100 启用完整导数。--include-all 恢复全段。</td></tr></table>
+<p>机器读取 <code>summary.json</code> 的 converged、bounds、rank 和 rw_holdout，再决定是否续修。查看 fit 目录中的参数表、曲线和每相 CIF。下一轮使用输出的 config.json，初始设置保存在 fit/settings.json。</p>
+<aside>接口字段、关联示例和 Python 调用见 docs/manual-api.md，机器可读结构见 docs/manual.schema.json。桌面导出的 JSON 需配合原工程和组号使用。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>19　 /　 30</b></footer></section>
+<section id="p20" class="joint" data-title="在两个空间中精修同一晶体"><header><b>Kailong PDF　4.0.0rc1</b><span>联合精修　 /　 从模拟谱开始</span></header><h1>在两个空间中精修同一晶体</h1><p class="lead">晶胞变化会同时移动衍射峰和原子对距离。用同一组晶胞参数拟合两条曲线，可以直接检查一个结构能否兼顾这两类信息。</p>
+<h2>01　载入配对数据</h2><p>选择“数据 → 添加 Ni 联合模拟谱”，按 <kbd>Ctrl+J</kbd>。左侧应显示 X 射线 PDF 和 2,801 点已校正 d 谱。保留等权、背景四阶及默认约束。</p>
+<figure><img src="joint-default.png"><figcaption>图 10　左侧核对数据、拟合区间和权重。右上角打开“结构与约束”，表格最右列标明参数影响的域。选中参数后，下方显示单位及物理解释。</figcaption></figure>
+<h2>02　从初值预览到精修</h2><p>在联合窗口按 <kbd>F5</kbd> 预览。选择“采用此轮续修”，回到参数窗口按 <kbd>F9</kbd>。实测示例操作时先看峰位，再释放峰形。预览也会更新 Bragg 相尺度与背景。</p>
+<h2>03　核对已知答案</h2><p>在“参数与诊断”中检查 p1.a。合成值为 3.552120 Å，从 3.548 Å 起步，拟合约 3.552117 Å。两域的误差分别约 2.31% 和 3.63%。该合成谱采用高斯峰，洛伦兹比例接近零符合预期。</p>
+<aside>主窗口 F9 运行常规或人工 PDF 精修。只有在联合设置窗口内启动的计算才进入独立的联合历史。按 Ctrl+Shift+J 可随时返回该数据集的联合结果。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>20　 /　 30</b></footer></section>
+<section id="p21" class="joint" data-title="将实测衍射谱与 PDF 配对"><header><b>Kailong PDF　4.0.0rc1</b><span>联合精修　 /　 输入与权重</span></header><h1>将实测衍射谱与 PDF 配对</h1><p class="lead">选择同一样品、同一状态、同一探针的 PDF 与一条衍射曲线。粉末取向、温度、充放电状态以及测次编号均需核实。程序只能自动核对部分文件元数据。</p>
+<h2>01　选择数据和横轴</h2>
+<p>先在主窗口设置 Q 范围、窗函数与 r 范围。按 <kbd>Ctrl+J</kbd>，点击“读取文件”或“采用工程谱”。通用文本为两列或三列数值，依次是横坐标、强度、可选的正标准差。使用空格或逗号分隔，注释行以 # 起始。</p>
+<table><tr><th>输入</th><th>坐标与强度要求</th><th>核对方法</th></tr>
+<tr><td>d 或 Q</td><td>d 用 Å，Q 用 Å⁻¹。换算式 d = 2π/Q。已校正模式假定积分强度与 m|F|² 成正比。</td><td>先校正几何和探测效率。原始 2θ 需先结合波长换算并校正。</td></tr>
+<tr><td>中子 TOF</td><td>时间用 μs。需 DIFC、DIFA、ZERO，或读入适用的 PRM。使用固定角 d⁴ 强度项。</td><td>用已知峰位核对 d。对称峰近似可能遗漏飞行时间谱的拖尾。</td></tr>
+<tr><td>GPPD</td><td>识别支持的 Bank 2 文件。新导入时保留误差列，旧工程可重读原文件以补充误差。</td><td>一次测量选择一份谱。DAT、GSA 与转换副本不要重复计权。</td></tr></table>
+<h2>02　分开设定训练区与验证区</h2>
+<p>在 d 下限和上限中输入拟合范围。可按示例在“留出 r”填 <code>4.4-5.5</code>，在“留出 d”填 <code>1.034-1.095</code>。这些点只参与全段与留出评价。换谱后重新核对区间。背景阶数 0–10，先尝试较低阶数。</p>
+<h2>03　选择 Bragg 权重 w</h2>
+<p>先用“仅 PDF”建立基线，再用“等权”比较。w = 0.5 时两组归一化残差平方各占一半权重。w = 0 时，已配衍射曲线仍可显示，并按训练区求解背景和相尺度。每次改权重后同时查看两个域的分项误差。</p>
+<aside>同一测次的 PDF 和 Bragg 含有共同信息。两域合用可检查模型自洽性。独立重复测量或独立标样有助于判断不确定度。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>21　 /　 30</b></footer></section>
+<section id="p22" class="joint" data-title="按证据释放尺寸、应变与峰宽"><header><b>Kailong PDF　4.0.0rc1</b><span>联合精修　 /　 微结构参数</span></header><h1>按证据释放尺寸、应变与峰宽</h1><p class="lead">先固定仪器分辨参数，逐项检验样品效应。以下数值仅用于说明单位和操作。正式精修需要与实际探针、标样、晶粒形貌及实验区间相符的边界。</p>
+<table><tr><th>界面参数</th><th>如何输入</th><th>注意事项</th></tr>
+<tr><td>相对分辨宽度</td><td>Bragg 的高斯相对标准差。洛伦兹比例取 0 至 1。</td><td>先用同条件标样定峰形。强峰单侧残差提示需检查峰形或标定。</td></tr>
+<tr><td>Qbroad</td><td>PDF 距离相关的展宽系数。0.002 对应额外标准差 0.002r。</td><td>本程序按绝对方差相加，数值不可直接照搬其他软件。Qdamp 控制振幅衰减。</td></tr>
+<tr><td>相关运动</td><td>δ₁ 用 Å，δ₂ 用 Å²。只选一项，另一项设为 0 并固定。</td><td>非负值缩窄短程配对分布。与 Uiso 和配对 σ 互相影响。</td></tr>
+<tr><td>相干直径</td><td>面内与沿 c 分开，单位 Å。示例 300 Å 为 30 nm。释放时初值与下限均须大于 0。</td><td>固定为 0 表示该方向无限大。结果表示模型相干尺度。团聚颗粒的显微尺寸可与之不同。</td></tr>
+<tr><td>微应变</td><td>输入均方根相对变化。0.001 表示 0.1%。按主轴与横向分别设置。默认主轴沿 c。</td><td>复核仪器展宽，先只放一个方向。当前多相模型共用微结构项。</td></tr>
+<tr><td>层间失配</td><td>每跨一层的失相干概率。晶胞层数取符合结构的正整数。仅影响 PDF。</td><td>与沿 c 尺寸一起释放易产生相关。该近似不解析具体层错序列。</td></tr>
+<tr><td>弹性模量</td><td>单位 GPa，0 关闭。给定 E = 120 GPa，微应变 0.001 时，量级为 120 MPa。</td><td>按单轴线弹性换算。没有应力正负号，不能据此确定宏观残余应力。</td></tr></table>
+<h2>一次只改变一组参数</h2><p>固定结构和仪器项后先验算尺寸，再分别检查两向微应变。恢复原基线单独检查层间失配。用相同权重与留出区比较每次新增项，保留收敛且有独立支持的变量。</p>
+<aside>多个初值都推到尺寸上限，或微应变稳定落在零边界时，记录“该数据与模型未给出稳定估计”。避免直接把参数上下限写成实验测量值。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>22　 /　 30</b></footer></section>
+<section id="p23" class="joint" data-title="判读联合结果与局部结构"><header><b>Kailong PDF　4.0.0rc1</b><span>联合精修　 /　 历史和导出</span></header><h1>判读联合结果与局部结构</h1><p class="lead">按 <kbd>Ctrl+Shift+J</kbd> 打开联合结果。顶部选择历史轮次，查看两域全段、训练与留出误差。空白留出项显示为横线。训练误差最低的模型也可能无法预测留出区。</p>
+<figure><img src="joint-results.png"><figcaption>图 11　Ni 联合拟合。上图以 r 表示原子对距离，下图以 d 表示晶面间距。蓝圈为观测，橙线为计算，绿色曲线为差值。滚轮水平缩放，双击还原。</figcaption></figure>
+<h2>先看曲线，再看参数</h2><p>相同峰位出现连续正负残差时，核对晶胞和横轴标定。未匹配的 Bragg 峰需结合其他反射复查。进入“参数与诊断”，查明触界变量、导数秩和强相关。可用“采用此轮续修”调整初值与约束。</p>
+<h2>P2 专项与通用模型（第 25 页）</h2><p>“启用 P2 局部配位”适用于固定标称组成 Na₀.₆₇Mg₀.₂₅Mn₀.₇₅O₂ 的单相中子常规晶胞。它排除最近邻互斥 Na 配对，允许 Mn–O 与 Mg–O 各有一个有效中心、共用宽度。两个中心属于不同原子对。判断 Mn–O 分裂请另做第 11 页的盲测。</p>
+<aside>用“导出整套结果”保存两域 CSV、反射表、诊断、结构和配置。CIF 表达平均结构。模型的近邻参数、尺寸、微应变及背景需随配置分别保存。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>23　 /　 30</b></footer></section>
+<section id="p24" class="joint" data-title="用命令行复现联合精修"><header><b>Kailong PDF　4.0.0rc1</b><span>联合精修　 /　 智能体与复核</span></header><h1>用命令行复现联合精修</h1><p class="lead">在程序目录打开 PowerShell。下列命令可直接运行，各输出目录须为新目录。对同一工程续修时，保留每轮配置、结果与变更依据。</p>
+<h2>生成配对 Ni，先预览再运行</h2><pre>.\kailong.cmd joint init --demo joint --out output/pair
+.\kailong.cmd joint validate --config output/pair/config.json
+.\kailong.cmd joint run --config output/pair/config.json --preview --out output/pre
+.\kailong.cmd joint run --config output/pair/config.json --out output/fit
+.\kailong.cmd joint inspect --project output/fit/project.klproj</pre>
+<p>从输出目录打开 <code>project.klproj</code>，按 <kbd>Ctrl+Shift+J</kbd> 查看结果。成功时 JSON 中 <code>ok</code> 为 true。先核对 <code>preview</code> 和 <code>converged</code>，再比较误差。工程有多个数据集时，<code>--group 1</code> 指第一组。</p>
+<h2>把两域留出检验作为独立分支</h2>
+<pre>.\kailong.cmd joint run --config output/pair/config.json --exclude 4.4 5.5 --exclude-d 1.034 1.095 --out output/hold</pre>
+<table><tr><th>输出文件</th><th>使用方法</th></tr>
+<tr><td>summary.json</td><td>核对 pdf_rw、bragg_rwp、pdf_holdout、bragg_holdout 和 bounds。</td></tr>
+<tr><td>config.json</td><td>本次结果作为下一次初值。本轮起点保存在 fit/config.json。</td></tr>
+<tr><td>fit/*_profile.csv</td><td>train = 0 是留出点，diff = obs − calc。PDF 等点计权，Bragg 有标准差时按其倒数缩放残差。</td></tr>
+<tr><td>fit/reflections.csv</td><td>逐相核对 h、k、l、d、多重性、结构因子平方、积分强度和半高宽。</td></tr>
+<tr><td>fit/atg_steps.json</td><td>逐步核查导数压缩与末段全导数计算。</td></tr></table>
+<aside>用 <code>joint schema</code> 获取配置规范。通过 <code>--only</code>、<code>--set</code> 和边界参数逐轮编辑。配谱、切换权重、P2 开关和各参数名见随包 <code>docs/joint-api.md</code>。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>24　 /　 30</b></footer></section>
+<section id="p25" class="gen" data-title="从 CIF 找到要研究的原子对"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 CIF 选块与选壳</span></header><h1>从 CIF 找到要研究的原子对</h1><p class="lead">先用合成 Ni 熟悉操作。新建工程，选择数据菜单中的 Ni 联合模拟谱。实验数据从 <kbd>Ctrl+I</kbd> 导入。只有 G(r) 时也能独立精修局部原子对。</p>
+<figure><img src="pairs-start.png"><figcaption>图 12　按 Ctrl+L 打开选壳窗口。左侧是起始结构的距离和观测谱，右侧是作用于 PDF 的规则。</figcaption></figure>
+<h2>1　确认结构与实验条件</h2>
+<p>多结构 CIF 需在导入时选择数据块。核对晶胞、对称性、位点标签、占位和探针。可读分数坐标或 Å 制笛卡尔坐标。非标准原点或轴向优先给明确对称操作。缺少晶胞、原子坐标或散射数据时按提示补齐。磁性或调制结构需提供三维核结构。</p>
+<h2>2　定位一组距离</h2>
+<p>选择晶相和两端元素，必要时按位点细分。以 Ni1–Ni1 为例，先选最近的一行。成对方向互换指向同一组距离。缩小搜索范围能减少大晶胞中的候选数。Ctrl 或 Shift 多选后点“加入所选壳”。</p>
+<aside>几何距离来自晶胞、对称操作和周期像。谱上一个峰可以叠加多种原子对，负散射长度还会带来负峰。图中 π/Qmax 是有限 Q 的尺度提示，不能据此把每个峰自动归属到单一键。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>25　 /　 30</b></footer></section>
+<section id="p26" class="gen" data-title="为局部中心与宽度设置约束"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 共享参数与排除</span></header><h1>为局部中心与宽度设置约束</h1><p class="lead">先在联合窗口拟合平均结构，保留一轮基线。返回 <kbd>Ctrl+L</kbd> 选择第一壳。每次只改变一组参数，再用相同数据区间比较残差。</p>
+<figure><img src="pairs-linked.png"><figcaption>图 13　P2 合成例中的两组金属–氧中心独立，基础宽度关联至同一名称。第一行排除互斥位置。</figcaption></figure>
+<h2>从一个自由度开始</h2>
+<p>在右侧选中规则，检查距离区间，左端包含、右端不含。取消基础 σ 的释放，仅放开中心。点“检查配对”，再应用到联合模型。在联合窗口按 <kbd>F5</kbd> 预览、<kbd>F9</kbd> 精修。需要时再放开宽度。两者单位都是 Å。</p>
+<h2>重叠峰的处理</h2>
+<p>两条规则的同一字段填相同共享组名，初值、上下限和释放状态保持一致。共用 σ 可以检验两个不同中心是否必要。每个物理壳只能命中一次。区间若覆盖多个壳，它们会共用一个中心。重复命中时收窄区间。</p>
+<aside>只有结构上不能同时出现的位点才选择“排除配对”。排除会移除计算贡献，实验点保留。通用规则与 P2 近邻专项互斥。优化过程中壳层成员固定，下一轮按更新后的结构重新检查。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>26　 /　 30</b></footer></section>
+<section id="p27" class="gen" data-title="读出配位、键角和短程有序"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 配位与有序度</span></header><h1>读出配位、键角和短程有序</h1><p class="lead">按 <kbd>Ctrl+Shift+J</kbd> 选择历史轮次。切换至“局部配位”复核壳层。双域图勾选“对照平均结构”，查看固定其他参数时局部修正产生的变化。</p>
+<figure><img src="local-results.png"><figcaption>图 14　合成 Ni 第一壳的配位数为 12。Ni–Ni–Ni 角度来自精修后的平均结构。</figcaption></figure>
+<h2>三类数值分别读</h2>
+<p><b>起始距离</b> 由本轮起始晶体几何给出。<b>中心</b> 是该壳在 PDF 中的有效距离。<b>基础 σ</b> 替代选中壳的原有基础宽度，随后再叠加微应变与 Qbroad 等效应。它与实测峰的半高宽不同。配位数按另一端占位加权，双向数值可不同。</p>
+<h2>混占子晶格</h2>
+<p>在联合窗口选择短程有序。仅组成固定、同位且总占位为 1 的混合组提供第一近邻 α。先按 α = 0 随机混合计算，再在物理范围内释放。正值偏好同类邻接，负值偏好异类。若数值贴边，检查位点占位、宽度、背景与跨窗口稳定性。</p>
+<aside>导出整套结果后查看 local_pairs.csv、angles.csv、short_range_order.csv 和 local_effect.csv。精修 CIF 只保存平均几何。局部中心单独变化时，键角不会随之改变。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>27　 /　 30</b></footer></section>
+<section id="p28" class="gen" data-title="用 ASE 构建超胞和缺陷"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 三维缺陷建模</span></header><h1>用 ASE 构建超胞和缺陷</h1><p class="lead">按 <kbd>Ctrl+Shift+M</kbd> 进入通用建模。选择已安装 ASE 的 Python，可用 KAILONG_ASE 指定。常规 CIF 导入和原子对精修无需启动 ASE。</p>
+<figure><img src="ase40-defects.png"><figcaption>图 15　Ni 超胞先替换一个 Co，再创建一个空位。红叉标注被移除的位置，操作记录按执行顺序排列。</figcaption></figure>
+<h2>复现一个 31 原子的模型</h2>
+<p>载入示例 Ni 常规晶胞。将 a、b、c 倍数都设为 2，生成 32 原子预览。在表格里选第 23 行替换为 Co，应用并预览。选第 1 行创建空位。核对标题 Ni₃₀Co 和位点数。可撤销最后一步或清空操作记录。</p>
+<h2>从平均占位过渡到显式构型</h2>
+<p>混占先选足够大的超胞，再用部分占位抽样。按元素复算实际组成，必要时更换种子。还可设置间隙、整片平移、定量或随机位移。保存 JSON 方案并导出 P1 CIF。几何操作不含能量弛豫。</p>
+<aside>点击“使用此结构”会复制当前单谱数据组并配入新结构。已加载的其他组保留。大超胞优先按 Ctrl+B 进入显式原子盒。预览超过 25,000 行会抽样，导出保留全部行。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>28　 /　 30</b></footer></section>
+<section id="p29" class="gen" data-title="大超胞、非晶和液体静态构型"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 原子盒与三维近邻</span></header><h1>大超胞、非晶和液体静态构型</h1><p class="lead">在数据菜单添加非晶 Ar 合成谱，再按 <kbd>Ctrl+B</kbd>。本模式用三维周期盒中的显式原子拟合 PDF。可用周期 CIF、单帧 XYZ 或指定原子数与密度生成初模。</p>
+<figure><img src="box-settings.png"><figcaption>图 16　设置位移步数、随机种子与原子对最短距离。检查模型后核对原子数、实际密度和扩胞倍数。</figcaption></figure>
+<h2>先确认盒子，再移动原子</h2>
+<p>普通 XYZ 补充盒长和角度，扩展 XYZ 可用 Lattice。元素对最短距离按材料赋值。混占需要显式抽样。程序会根据 r 上限和外延自动扩胞，检查面间高度能否容纳两倍截断半径。生成与精修均设 20 万行上限，实际容量受内存和邻居数限制。</p>
+<p>先设 0 步检查初模。再指定步长、总位移上限、初温、固定元素和随机种子。示例用 2,500 步。用不同种子、初模和留出段重复，检查近邻分布的稳健性。</p>
+<aside>按 Ctrl+Shift+B 查看初始与最佳曲线、收敛轨迹、三维结构和近邻。选择一轮后可采用该轮续修。保存最佳 CIF/XYZ、逐原子位移和箱体设置。只凭一条一维 PDF 无法唯一恢复三维构型或动力学。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>29　 /　 30</b></footer></section>
+<section id="p30" class="gen" data-title="批处理、结果导出与复现"><header><b>Kailong PDF　4.0.0rc1</b><span>通用局部结构　 /　 脚本与复算</span></header><h1>批处理、结果导出与复现</h1><p class="lead">在包含 kailong.cmd 的目录打开 PowerShell。示例使用新的输出目录。命令行与交互窗口共享参数、约束和保存格式。</p>
+<h2>列出第一壳，再执行精修</h2>
+<pre>.\kailong.cmd joint init --demo ni --out ni0
+.\kailong.cmd joint catalog --config ni0/config.json --radius 5
+.\kailong.cmd joint run --config ni0/config.json --pair p1:Ni1:Ni1:1 &#96;
+  --only p1.scale p1.a pair1.center --out ni1
+.\kailong.cmd joint run --config ni1/config.json --only p1.scale p1.a &#96;
+  pair1.center pair1.width --out ni2</pre>
+<p>冒号分隔晶相 ID、两个位点标签和该对的第几壳，编号从 1 起。续修时保留已有规则。多块 CIF 用 --block 指定。--direction 1 1 0 取实空间 [110] 方向作为尺寸和应变的轴，横向与轴向各一个分量。层间失配和 P2 专项沿 c。</p>
+<h2>复算大胞</h2>
+<pre>.\kailong.cmd box --demo --out ar1
+.\kailong.cmd box --project ar1/project.klproj --resume 1 &#96;
+  --seed 37 --steps 5000 --out ar2</pre>
+<table><tr><th>需要核对的量</th><th>文件或操作</th></tr>
+<tr><td>局部约束与独立参数</td><td>保存 config.json、fit/diagnostics.json。用 joint validate 核对 free、边界和留出点数。</td></tr>
+<tr><td>三维模型与收敛</td><td>记录 box_settings.json、box_trace.csv、refined_P1.cif、distances.csv 与 displacements.csv。</td></tr>
+<tr><td>再次打开</td><td>载入 project.klproj，按 Ctrl+Shift+J 或 Ctrl+Shift+B 查看对应历史。F9 主窗口保留常规单谱流程。</td></tr></table>
+<aside>完整字段及可复制示例见程序目录 docs 下的 joint-api.md、ase40.md 和 box40.md。自动化程序可先执行 joint schema 读取自包含参数规范。</aside><footer><span><a href="#p1">返回目录</a>　 /　 用户操作手册</span><b>30　 /　 30</b></footer></section></body></html>

@@ -1,0 +1,40 @@
+name: Application bug
+description: Report an import, interface, calculation or export failure.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Chinese are welcome. Use synthetic data where possible.
+        Remove names, local paths and unpublished measurements. For sensitive
+        reports, follow SECURITY.md in the repository root.
+  - type: input
+    id: environment
+    attributes:
+      label: Versions and platform
+      description: Include the Kailong version or commit, OS, Python and GSAS-II build if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Start from the bundled Ni example or give a minimal shareable input with units.
+      placeholder: |
+        1. Launch Kailong.
+        2. Open the Ni example.
+        3. Press F9.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include the last successful step and any message shown.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Redacted traceback
+      render: text

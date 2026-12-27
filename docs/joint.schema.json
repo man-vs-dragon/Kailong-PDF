@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kailong PDF joint refinement configuration, schema 1",
+  "description": "Manual crystal model plus microstructure and optional Bragg observations. Use the joint validate command for data ranges, symmetries, mixed sites and parameter constraints. The joint schema command resolves the local manual schema for offline clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "manual", "micro", "bragg", "weight", "dmin", "dmax", "background", "exclude_d"],
+  "properties": {
+    "schema": {"const": 1},
+    "manual": {"$ref": "manual.schema.json"},
+    "axis": {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}},
+    "pairs": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["phase","lo","hi","a","b","center","width"],"properties":{"phase":{"type":"string"},"lo":{"type":"number"},"hi":{"type":"number"},"a":{"type":"string"},"b":{"type":"string"},"center":{"$ref":"#/$defs/pairedValue"},"width":{"$ref":"#/$defs/pairedValue"},"exclude":{"type":"boolean"}}}},
+    "order": {"type":"array","items":{"type":"object","additionalProperties":false,"required":["phase","lo","hi","sites","alpha"],"properties":{"phase":{"type":"string"},"lo":{"type":"number"},"hi":{"type":"number"},"sites":{"type":"array","minItems":2,"items":{"type":"string"}},"alpha":{"type":"object","additionalProperties":false,"required":["value","min","max","free"],"properties":{"value":{"type":"number"},"min":{"type":"number"},"max":{"type":"number"},"free":{"type":"boolean"}}}}}},
+    "micro": {
+      "type": "object",
+      "required": ["qbroad", "delta1", "delta2", "size_ab", "size_c", "strain_ab", "strain_c", "fault", "layer_step", "bragg_res", "bragg_eta", "p2_local", "mn_o", "mg_o", "mo_sigma"],
+      "propertyNames": {"enum": ["qbroad", "delta1", "delta2", "size_ab", "size_c", "strain_ab", "strain_c", "fault", "layer_step", "bragg_res", "bragg_eta", "p2_local", "mn_o", "mg_o", "mo_sigma"]},
+      "additionalProperties": {"$ref": "#/$defs/microParam"},
+      "allOf": [{
+        "properties": {
+          "layer_step": {"properties": {"free": {"const": false}, "value": {"type": "integer", "minimum": 1}}},
+          "p2_local": {"properties": {"free": {"const": false}, "value": {"enum": [0, 1]}}},
+          "mn_o": {"$ref": "#/$defs/firstShell"},
+          "mg_o": {"$ref": "#/$defs/firstShell"},
+          "mo_sigma": {"$ref": "#/$defs/firstShell"}
+        },
+        "if": {"properties": {"p2_local": {"properties": {"value": {"const": 0}}}}},
+        "then": {"properties": {
+          "mn_o": {"properties": {"free": {"const": false}}},
+          "mg_o": {"properties": {"free": {"const": false}}},
+          "mo_sigma": {"properties": {"free": {"const": false}}}
+        }}
+      }]
+    },
+    "bragg": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["name", "profile", "data"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "profile": {"enum": ["d", "tof"]},
+            "data": {
+              "description": "Rows of d in angstrom, intensity and optional positive standard deviation.",
+              "type": "array",
+              "minItems": 25,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 3,
+                "prefixItems": [
+                  {"type": "number", "exclusiveMinimum": 0},
+                  {"type": "number"},
+                  {"type": "number", "exclusiveMinimum": 0}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "weight": {"type": "number", "minimum": 0, "exclusiveMaximum": 1},
+    "dmin": {"type": "number", "exclusiveMinimum": 0},
+    "dmax": {"type": "number", "exclusiveMinimum": 0},
+    "background": {"type": "integer", "minimum": 0, "maximum": 10},
+    "exclude_d": {
+      "type": "array",
+      "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "elastic_gpa": {"type": "number", "minimum": 0, "maximum": 1000}
+  },
+  "if": {"properties": {"bragg": {"type": "null"}}},
+  "then": {"properties": {"weight": {"const": 0}, "exclude_d": {"maxItems": 0}}},
+  "$defs": {
+    "pairedValue": {"type":"object","additionalProperties":false,"required":["value","min","max","free","link"],"properties":{"value":{"type":"number"},"min":{"type":"number"},"max":{"type":"number"},"free":{"type":"boolean"},"link":{"type":"string","pattern":"^[a-zA-Z0-9_-]{0,32}$"}}},
+    "firstShell": {
+      "properties": {"unit": {"const": "Å"}, "min": {"exclusiveMinimum": 0}}
+    },
+    "microParam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "unit", "value", "min", "max", "free"],
+      "properties": {
+        "label": {"type": "string"},
+        "unit": {"type": "string"},
+        "value": {"type": "number", "minimum": 0},
+        "min": {"type": "number", "minimum": 0},
+        "max": {"type": "number", "exclusiveMinimum": 0},
+        "free": {"type": "boolean"}
+      }
+    }
+  }
+}

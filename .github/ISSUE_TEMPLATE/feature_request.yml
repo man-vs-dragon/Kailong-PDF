@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest support for a workflow, method or data format.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Chinese are welcome. Use shareable examples only.
+  - type: textarea
+    id: task
+    attributes:
+      label: Research task
+      description: What are you trying to measure or check, and which step is missing?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Desired behavior and acceptance test
+      description: Describe the inputs, units, expected output and a way to verify it.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: References or sample data
+      description: Links to a public format specification, paper or synthetic example are useful.

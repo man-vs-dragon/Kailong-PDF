@@ -1,0 +1,38 @@
+name: Unexpected scientific result
+description: Investigate a fit, parameter estimate, diagnostic or comparison.
+title: "[Numerics] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Chinese are welcome. Please use a public or synthetic example.
+        Saved projects embed inputs and results. Share only material you can make public.
+  - type: input
+    id: version
+    attributes:
+      label: Kailong version or commit and environment
+      description: Include Python, NumPy, SciPy and the GSAS-II build if known.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Input and reproduction steps
+      description: Identify the probe, input quantity, units, calibration, processing history and example or generator.
+      placeholder: "Neutrons, F(Q) in inverse ångströms, synthetic data, seed…"
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Refinement or analysis settings
+      description: Include Q and r ranges, window, structure, free parameters, bounds, weights and random seed as applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: comparison
+    attributes:
+      label: Observed value and reference
+      description: Provide numbers with units and the reason for the expected value. For Rw, specify the residual definition, fit points and weights.
+    validations:
+      required: true

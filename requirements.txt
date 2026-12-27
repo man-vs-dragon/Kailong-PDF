@@ -1,0 +1,6 @@
+# Reference versions for the tested GSAS-II Windows App, Python 3.13.
+# These packages alone cannot replace the GSAS-II distribution.
+-r requirements-ci.txt
+wxPython==4.3.2
+matplotlib==3.11.2
+PyCifRW==5.0.1

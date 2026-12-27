@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite this software and the methods and external tools used in your analysis."
+title: "Kailong PDF"
+type: software
+authors:
+  - name: "Kailong PDF contributors"
+version: "4.0.0rc1"
+abstract: >-
+  Windows workbench and command-line tools for atomic pair distribution
+  function refinement, conditional posterior diagnostics and synthetic
+  first-shell resolution tests.
+keywords:
+  - pair distribution function
+  - total scattering
+  - structural refinement
+  - crystallography
+  - uncertainty quantification

@@ -1,0 +1,2 @@
+# Optional PDF generation on Windows with Edge
+pypdf==6.21.4

@@ -1,0 +1,9 @@
+# Portable numerical tests only. Create from the repository root.
+name: kailong-numerics
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - pip
+  - pip:
+      - -r requirements-ci.txt
