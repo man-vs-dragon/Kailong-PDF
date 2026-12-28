@@ -4,7 +4,7 @@ title: "Kailong PDF"
 type: software
 authors:
   - name: "Kailong PDF contributors"
-version: "4.0.0rc1"
+version: "1.0.0"
 abstract: >-
   Windows workbench and command-line tools for atomic pair distribution
   function refinement, conditional posterior diagnostics and synthetic

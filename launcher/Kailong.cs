@@ -8,7 +8,7 @@ using System.Windows.Forms;
 [assembly: AssemblyTitle("kailong")]
 [assembly: AssemblyProduct("kailong")]
 [assembly: AssemblyDescription("Atomic pair distribution function refinement")]
-[assembly: AssemblyVersion("4.0.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
 
 internal static class Kailong
 {

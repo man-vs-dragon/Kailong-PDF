@@ -13,7 +13,7 @@ Run `python -B -X utf8 tests/ui/joint_ui_check.py --screenshots output/joint` fo
 ## Package
 
 1. Update `project.VERSION`, the launcher assembly version, [citation](../CITATION.cff), [reference](synthetic-reference.json), manuals and [release notes](../RELEASE_NOTES.md) for the candidate. Run tests, inspect the staged file list and commit approved changes locally.
-2. Run the command below. The default output is a new ignored `dist/Kailong-PDF-4.0.0rc1` directory. A custom `--out` must also be new.
+2. Run the command below. The default output is a new ignored `dist/Kailong-PDF-1.0.0` directory. A custom `--out` must also be new.
 3. The script takes files from tracked HEAD, checks the [manifest](../pyproject.toml), excludes project history, compiles the desktop launcher using the .NET Framework C# compiler, checks ZIP entries and writes checksums. A source-only build can use `--source-only`.
 
 ```powershell

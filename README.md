@@ -1,4 +1,4 @@
-# Kailong PDF · 4.0.0rc1
+# Kailong PDF · 1.0.0
 
 **从总散射数据精修局部结构，比较原子间距与平均晶胞。**
 
@@ -14,7 +14,7 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 
 **Windows x64 · 中文界面 · 需要本机安装 GSAS-II · ASE 可选**
 
-1. 在本仓库的 **Releases** 按版本找到预发布版 `v4.0.0-rc.1`，从 **Assets** 下载 `Kailong-PDF-4.0.0rc1-windows-x64.zip`。需要开发或查阅源码时选 `-source.zip`。
+1. 在本仓库的 **Releases** 按版本找到正式版 `v1.0.0`，从 **Assets** 下载 `Kailong-PDF-1.0.0-windows-x64.zip`。需要开发或查阅源码时可直接下载 GitHub 自带的 Source code 归档。
 2. 确认 [GSAS-II](https://advancedphotonsource.github.io/GSAS-II-tutorials/install.html) 可以启动。Kailong 使用其 Python 环境和晶体学模块。完整解压 Windows 包，保留所有子目录，双击 `Kailong.exe`。若提示找不到环境，请看[安装与自检](docs/quickstart.zh-CN.md#安装与自检)。
 3. 在默认的 **Ni · 合成示例** 按 **F5** 预览，再按 **F9** 精修。参考结果为晶格常数 **a ≈ 3.55211 Å**、**Rw ≈ 2.31%**。这些值只用于核对该示例。按 **Ctrl+S** 保存工程。
 
@@ -79,6 +79,6 @@ kailong-gui              # 需要 wxPython / matplotlib
 
 ## 引用与使用条款
 
-引用软件时请注明 **Kailong PDF contributors，Kailong PDF 4.0.0rc1**，并说明所用模型、探针、处理窗口与精修范围。仓库示例均为合成数据。当前候选版采用[保留权利声明](LICENSE)。
+引用软件时请注明 **Kailong PDF contributors，Kailong PDF 1.0.0**，并说明所用模型、探针、处理窗口与精修范围。仓库示例均为合成数据。当前版本采用[保留权利声明](LICENSE)。
 
 [软件引用信息](CITATION.cff) · [署名](AUTHORS.md) · [第三方软件与致谢](THIRD_PARTY.md)

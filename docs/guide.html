@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><title>Kailong PDF 4.0.0rc1 · 前沿方法与合成验证</title>
+<html lang="zh-CN"><meta charset="utf-8"><title>Kailong PDF 1.0.0 · 前沿方法与合成验证</title>
 <style>
 @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#163750;background:#e7eff3;font:11.3pt/1.7 Arial,"Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 section{width:210mm;height:296.7mm;margin:auto;background:white;position:relative;padding:13mm 17mm 16mm;break-after:page}section:last-child{break-after:auto}
@@ -15,11 +15,11 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 .two{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:4mm 0}.two div{padding:3mm 4mm;background:#edf6f5;font-size:10.5pt}.two div+div{background:#f1f5f8}.two b{display:block;font-size:12.2pt;margin-bottom:1mm;color:#086961}
 .scene img{width:93%;margin:auto;border:1px solid #dfebee}.dense td{padding:1.85mm 2mm}.dense h2{margin-top:3.4mm} .bars{padding:2mm 0}.bar{display:flex;height:9mm;overflow:hidden;color:white;font:bold 10pt/9mm Arial,"Microsoft YaHei";text-align:center;margin:1mm 0 2.5mm}.bar div:first-child{background:#04756a}.bar div:nth-child(2){background:#356aa0}.bar div:nth-child(3){background:#98502d}.barhead{display:flex;justify-content:space-between;font-size:10.5pt}
 @media screen{section{margin:10px auto 25px;box-shadow:0 3px 20px #536e8240}}
-.front .links{margin-top:2mm;row-gap:0}.front .links a{padding:1mm 0}.front figure{margin-top:10mm}.front img{max-height:85mm;width:auto;margin:auto}.front .links a{font-size:10pt;padding:.9mm 0}#p9,#p10,#p11{font-size:10.9pt;line-height:1.62}#p9 td{font-size:10pt;padding:1.6mm 2mm}#p10 .equation{padding:2mm}#p9 h2,#p10 h2,#p11 h2{margin-top:3mm}.ext{font-size:11pt;line-height:1.63}.ext h2{margin-top:3mm}.ext img{width:auto;max-width:100%;max-height:89mm;margin:auto}.ext td{padding:1.6mm 2mm}</style><body><section id="p1" class="front" data-title="Kailong PDF 4.0.0rc1"><header><b>Kailong PDF　4.0.0rc1</b><span>方法与验证　 /　 合成数据</span></header><h1>从原子间距到结构证据<br><span>PDF 精修的前沿方法与可复核性</span></h1>
+.front .links{margin-top:2mm;row-gap:0}.front .links a{padding:1mm 0}.front figure{margin-top:10mm}.front img{max-height:85mm;width:auto;margin:auto}.front .links a{font-size:10pt;padding:.9mm 0}#p9,#p10,#p11{font-size:10.9pt;line-height:1.62}#p9 td{font-size:10pt;padding:1.6mm 2mm}#p10 .equation{padding:2mm}#p9 h2,#p10 h2,#p11 h2{margin-top:3mm}.ext{font-size:11pt;line-height:1.63}.ext h2{margin-top:3mm}.ext img{width:auto;max-width:100%;max-height:89mm;margin:auto}.ext td{padding:1.6mm 2mm}</style><body><section id="p1" class="front" data-title="Kailong PDF 1.0.0"><header><b>Kailong PDF　1.0.0</b><span>方法与验证　 /　 合成数据</span></header><h1>从原子间距到结构证据<br><span>PDF 精修的前沿方法与可复核性</span></h1>
 <p class="lead">一组已知答案的合成数据，检验三个问题。结构参数能否找回？近似计算如何受约束？拟合出来的双峰，何时才值得相信？</p>
 <figure><img src="desktop.png"><figcaption>图 1　桌面工作台的 Ni 合成谱。实线是计算结果，空心点是模拟观测，橙色残差保留了四个刻意注入的异常点。全篇采用合成数据，图中数值用于核对方法。</figcaption></figure>
 <div class="links"><a href="#p2"><b>02</b>与 GitHub 项目的差异</a><a href="#p3"><b>03</b>算术张量几何与导数</a><a href="#p4"><b>04</b>贝叶斯采样与可信区间</a><a href="#p5"><b>05</b>分峰判别与盲测</a><a href="#p6"><b>06</b>超胞、联合精修与预测</a><a href="#p7"><b>07</b>复现实验与方法来源</a><a href="#p8"><b>08</b>人工精修与参数辨识度</a><a href="#p9"><b>09</b>Bragg 与 PDF 共享结构</a><a href="#p10"><b>10</b>尺寸、应变与峰宽</a><a href="#p11"><b>11</b>P2 平均晶胞与局部配位</a><a href="#p12"><b>12</b>通用原子对与局部宽度</a><a href="#p13"><b>13</b>化学短程有序</a><a href="#p14"><b>14</b>显式构型与随机试移</a></div><footer><span>原子对分布函数精修　 /　 方法与验证</span><b>01　 /　 14</b></footer></section>
-<section id="p2" class="" data-title="与现有工具相比，多了哪些判断依据？"><header><b>Kailong PDF　4.0.0rc1</b><span>软件定位　 /　 GitHub 项目</span></header><h1>与现有工具相比，多了哪些判断依据？</h1><p class="lead">Kailong 把原子对分布函数精修、参数诊断和模拟盲测放进同一套桌面流程。不同软件可共享计算思想，比较时需要先分清它们各自负责哪一步。</p>
+<section id="p2" class="" data-title="与现有工具相比，多了哪些判断依据？"><header><b>Kailong PDF　1.0.0</b><span>软件定位　 /　 GitHub 项目</span></header><h1>与现有工具相比，多了哪些判断依据？</h1><p class="lead">Kailong 把原子对分布函数精修、参数诊断和模拟盲测放进同一套桌面流程。不同软件可共享计算思想，比较时需要先分清它们各自负责哪一步。</p>
 <table><tr><th>公开项目 · 点击名称</th><th>主要工作</th><th>Kailong 的侧重点</th></tr>
 <tr><td><a href="https://github.com/diffpy/diffpy.pdfgui">PDFgui</a> / <a href="https://github.com/diffpy/diffpy.pdffit2">PDFfit2</a></td><td>晶胞模型的 PDF 结构精修，支持坐标、占位和位移等参数。</td><td>常规 F9 可作单相基线。Ctrl+R 开放位点、多相和关联，见第 8 页。</td></tr>
 <tr><td><a href="https://github.com/AdvancedPhotonSource/GSAS-II">GSAS-II</a></td><td>衍射与结构表征，提供晶体学与散射因子工具。</td><td>调用其晶体学模块，用独立求解器拟合 G(r)，保留导数近似记录。</td></tr>
@@ -29,13 +29,13 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <tr><td><a href="https://github.com/neutrons/mantid_total_scattering">Mantid 社区工具</a><br><a href="https://github.com/FrederikLizakJohansen/DebyeCalculator">DebyeCalculator</a></td><td>前者约化中子总散射数据，后者以 CPU 或 GPU 进行正向散射计算。</td><td>用于衔接数据准备与独立对照。原始强度仍需要正确的实验校正。</td></tr></table>
 <h2>能够复核的差异</h2><p>从晶胞参数开始，使用者可以查看后验分布、检查参数相关和切分秩约束，再以模拟控制或未参与拟合的区间检验解释。每一步保留不同的输出，避免用一个全段残差回答所有问题。</p>
 <h2>哪些是近期研究，哪些是成熟方法？</h2><p>2026 年的算术张量几何预印本与超胞 PDF 的 Fisher 几何研究，分别对应近似计算和大规模参数更新。变量投影、信赖域、贝叶斯采样有更长的应用历史。这里关注它们在同一精修任务中各自承担的工作。</p><aside><b>比较范围　</b>这里比较工作流和模型能力。尚未在统一数据、参数自由度、仪器函数及评价区间下对各软件计时或比较精度。软件名称均可点击查看对应仓库。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>02　 /　 14</b></footer></section>
-<section id="p3" class="dense" data-title="算术张量几何进入了哪一步？"><header><b>Kailong PDF　4.0.0rc1</b><span>前沿方法　 /　 受约束的导数近似</span></header><h1>算术张量几何进入了哪一步？</h1><p class="lead">求解器每次调节结构，都要估算预测曲线对参数变化的响应。Kailong 把近期算术张量几何研究中的切分秩下界用于这个计算过程。[1]</p>
+<section id="p3" class="dense" data-title="算术张量几何进入了哪一步？"><header><b>Kailong PDF　1.0.0</b><span>前沿方法　 /　 受约束的导数近似</span></header><h1>算术张量几何进入了哪一步？</h1><p class="lead">求解器每次调节结构，都要估算预测曲线对参数变化的响应。Kailong 把近期算术张量几何研究中的切分秩下界用于这个计算过程。[1]</p>
 <div class="equation">G = HF　　J ≈ H (∂F / ∂θ)　　ε = √(m / d)</div>
 <p class="small">H 为离散变换核，J 为雅可比矩阵的主要变换项。为突出共享 Q 网格，省略了尺度和阻尼的导数。d 为网格项数，m 为当前导数计算略去的项数。ε 是对角掩码的相对误差。</p>
 <figure class="scene"><img src="atg.png"><figcaption>图 2　用 Shift+F4 复核合成 Ni 的 F9 轨迹。绿色为实际保留比例，蓝色为下界，橙色虚线为目标。不同起点与稳健重加权会重新分配预算。</figcaption></figure>
 <h2>如何限制近似的影响</h2><p>程序先按定理限制可省略项数，再检查被略去的导数贡献上界。实际保留数为 d − m，可直接核对。每次接受试步时仍用完整 Q 计算残差，末段使用完整导数收敛。具体公式与代码入口见第 7 页。</p>
 <aside>10 轮求解共计算导数 87 次，62 次缩减了求和范围，平均省略 4.61% 的项。10 轮均以完整导数结束。这些数字描述计算路径，不能推导出加速幅度、实验信息保留率或键长分辨率。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>03　 /　 14</b></footer></section>
-<section id="p4" class="dense" data-title="贝叶斯推断能回答什么？"><header><b>Kailong PDF　4.0.0rc1</b><span>不确定性　 /　 后验采样</span></header><h1>贝叶斯推断能回答什么？</h1><p class="lead">给定结构模型、噪声假设和实验曲线，晶格比例可以在多大范围内变化？Kailong 把似然与有界先验结合，用四条马尔可夫链估计后验分布。</p>
+<section id="p4" class="dense" data-title="贝叶斯推断能回答什么？"><header><b>Kailong PDF　1.0.0</b><span>不确定性　 /　 后验采样</span></header><h1>贝叶斯推断能回答什么？</h1><p class="lead">给定结构模型、噪声假设和实验曲线，晶格比例可以在多大范围内变化？Kailong 把似然与有界先验结合，用四条马尔可夫链估计后验分布。</p>
 <figure class="scene"><img src="bayes.png"><figcaption>图 3　合成 Ni 的晶格比例后验。每条链保留 2 000 步，绿色底纹是 95% 等尾可信区间，橙线是中位数。直方图来自原始采样值，样本之间可能相关。</figcaption></figure>
 <table><tr><th>自由参数</th><th>合成设定</th><th>后验中位数</th><th>95% 条件可信区间</th><th>改进 R̂</th></tr>
 <tr><td>晶格比例</td><td>1.01200</td><td>1.01198</td><td>1.01190–1.01207</td><td>1.005</td></tr>
@@ -43,7 +43,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <tr><td>Qdamp / Å⁻¹</td><td>0.03200</td><td>0.03027</td><td>0.02609–0.03440</td><td>1.003</td></tr></table>
 <h2>怎样判断采样链是否一致</h2><p>对各链分半后，分别检查秩归一化数值与偏离中位数的绝对值。两种 R̂ 取较大者，兼顾分布位置和尺度差异。[2] R̂ ≥ 1.01、主体或尾部 ESS 低于 400、任一链接受率低于 5% 时提示复查。本例最低主体 ESS 为 644。</p>
 <p class="small">本例三个设定值都落在对应区间内。该检查未覆盖重复实验的区间覆盖率、标定误差或模型选择误差。参数区间宽度不能充当双峰检出极限。</p><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>04　 /　 14</b></footer></section>
-<section id="p5" class="" data-title="双峰拟合与双峰检出，如何区分？"><header><b>Kailong PDF　4.0.0rc1</b><span>受控试验　 /　 第一配位壳</span></header><h1>双峰拟合与双峰检出，如何区分？</h1><p class="lead">给同一算法两条已知答案的合成中子信号。一条只有一个 Mn–O 中心，另一条有两个。两条都包含符号相反的 Mg–O 项，测试算法能否避免把叠加与展宽误认为分裂。</p>
+<section id="p5" class="" data-title="双峰拟合与双峰检出，如何区分？"><header><b>Kailong PDF　1.0.0</b><span>受控试验　 /　 第一配位壳</span></header><h1>双峰拟合与双峰检出，如何区分？</h1><p class="lead">给同一算法两条已知答案的合成中子信号。一条只有一个 Mn–O 中心，另一条有两个。两条都包含符号相反的 Mg–O 项，测试算法能否避免把叠加与展宽误认为分裂。</p>
 <h2>先比较三类峰形，再检查检出能力</h2><p>三种候选解释分别为可展宽单峰、等权双峰和连续分布。使用相等的模型先验，按候选参数网格平均似然，并对振幅及背景等干扰量积分。模型权重反映指定候选集下的相对证据。[3]</p>
 <div class="bars"><div class="barhead"><b>控制 A　单峰输入</b><span>最佳双峰候选间距 0.02 Å</span></div>
 <div class="bar"><div style="width:79.63%">单峰 79.6%</div><div style="width:9.40%">9.4%</div><div style="width:10.97%">11.0%</div></div>
@@ -53,7 +53,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <div class="two"><div><b>阴性对照</b>单峰也可以拟合出两组中心。候选间距落在分裂模型网格的下边界，盲测未确认分裂。</div><div><b>阳性对照</b>等权双峰在给定宽度和干扰条件下被正确识别，候选间距超过本例的模拟检出阈值。</div></div>
 <h2>如何读 0.18 Å 这个数值</h2><p>模拟 Q 范围 1.5–25 Å⁻¹，余弦窗，Mn–O 分量宽度为 0.05 Å。每档间距模拟 150 次，正确识别且间距误差不超过 0.04 Å 才算找回。用 <a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm">Bonferroni 校正</a>与精确二项界限同时检查 16 档回收下界及两种空白上界，分别要求连续达到 80% 和不超过 5%。</p>
 <aside>仅控制 B 得到 0.18 Å 的条件阈值。控制 A 的连续分布空白误报上界为 5.27%，未通过要求，阈值留空。对照未覆盖所有不等权、复杂背景或真实结构畸变，不能把阈值外推至其他谱。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>05　 /　 14</b></footer></section>
-<section id="p6" class="dense" data-title="从单个晶胞走向多尺度结构检验"><header><b>Kailong PDF　4.0.0rc1</b><span>研究工作流　 /　 方法选择</span></header><h1>从单个晶胞走向多尺度结构检验</h1><p class="lead">遇到连续多峰失配时，可以先确定哪些参数能够被数据分辨，再考虑增加结构自由度。下列功能按研究问题选用，彼此有不同的适用条件。</p>
+<section id="p6" class="dense" data-title="从单个晶胞走向多尺度结构检验"><header><b>Kailong PDF　1.0.0</b><span>研究工作流　 /　 方法选择</span></header><h1>从单个晶胞走向多尺度结构检验</h1><p class="lead">遇到连续多峰失配时，可以先确定哪些参数能够被数据分辨，再考虑增加结构自由度。下列功能按研究问题选用，彼此有不同的适用条件。</p>
 <table><tr><th>研究问题</th><th>方法与入口</th><th>输出能支持的判断</th></tr>
 <tr><td>哪些参数耦合？</td><td>参数辨识度。雅可比矩阵奇异值与局部信息近似。</td><td>比较相同尺度扰动下的响应方向，决定哪些参数要固定或用其他实验约束。</td></tr>
 <tr><td>多谱差异在哪里？</td><td>联合精修、低秩与稀疏分解、残差张量 HOSVD。</td><td>在样品、处理窗和距离三个维度定位差异。相关窗口只能检验处理敏感性。</td></tr>
@@ -63,7 +63,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <tr><td>无序构型是否唯一？</td><td>矩阵自由 Fisher 更新、逆蒙特卡洛、条件扩散。</td><td>检查不同起点和随机种子产生的可行构型。条件扩散使用明确的高斯先验和近似似然梯度。</td></tr></table>
 <h2>矩阵自由 Fisher 方法的意义</h2><p>当超胞含有许多原子时，直接保存每个坐标对所有距离点的导数会占用大量内存。程序利用雅可比矩阵与向量的乘积，以及转置与向量的乘积，按需计算更新方向。相关研究讨论了这种方法在超胞 PDF 中的应用。[4]</p>
 <h2>新增结构自由度是否值得保留？</h2><p>以约 10 Å 的留出检验为例，训练时去掉 9.20–11.80 Å，在不重新匹配强度尺度的情况下预测 9.50–11.50 Å。若全段拟合改善而留出误差增大，应记录这种矛盾，并用独立实验复核候选。</p><aside><b>范围　</b>P2 专项针对 Na<sub>0.67</sub>Mg<sub>0.25</sub>Mn<sub>0.75</sub>O<sub>2</sub> 的指定结构假设。Mn–O 与 Mg–O 两个有效中心不能当作两组 Mn–O 键长。常规 F9 使用单相统一展宽。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>06　 /　 14</b></footer></section>
-<section id="p7" class="dense" data-title="怎样复核本讲义的计算？"><header><b>Kailong PDF　4.0.0rc1</b><span>复现方法　 /　 公式与来源</span></header><h1>怎样复核本讲义的计算？</h1><p class="lead">双击 <code>kailong.cmd</code> 进入桌面工作台。用 GSAS-II 的 Python 运行下列命令，可重新生成本文所用的合成对照并检查完整导数与后验统计。</p>
+<section id="p7" class="dense" data-title="怎样复核本讲义的计算？"><header><b>Kailong PDF　1.0.0</b><span>复现方法　 /　 公式与来源</span></header><h1>怎样复核本讲义的计算？</h1><p class="lead">双击 <code>kailong.cmd</code> 进入桌面工作台。用 GSAS-II 的 Python 运行下列命令，可重新生成本文所用的合成对照并检查完整导数与后验统计。</p>
 <table><tr><th>命令</th><th>输出与用途</th></tr>
 <tr><td><code>kailong.cmd --verify</code></td><td>从独立积分开始校验合成 Ni、分峰控制、后验与 ATG 步骤。</td></tr>
 <tr><td><code>kailong.cmd --test</code></td><td>检查导数、参数约束、读谱及工程往返等。未设置 ASE 时选测项目跳过。</td></tr>
@@ -78,7 +78,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <p class="small"><a href="https://ned.ipac.caltech.edu/level5/Sept13/Trotta/Trotta4.html">[3] Trotta. Bayesian model comparison. 模型先验与证据积分 ↗</a></p>
 <p class="small"><a href="https://arxiv.org/abs/2610.14597">[4] Wang. A Fisher-Geometric Approach to Supercell Pair Distribution Function Refinement. 2026 年预印本 ↗</a></p>
 <aside>参考文献解释数学来源。共享 Q 索引筛选、有限网格和盲测门槛为本程序的实现选择。本讲义的合成结果只用于流程验证。实测应用需重新标定噪声和仪器函数。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>07　 /　 14</b></footer></section>
-<section id="p8" class="dense" data-title="人工精修中，哪些信息可以独立确定？"><header><b>Kailong PDF　4.0.0rc1</b><span>可辨识性　 /　 Ctrl+R</span></header><h1>人工精修中，哪些信息可以独立确定？</h1><p class="lead">设 x 为勾选的独立参数，θ 为晶胞、各相尺度及原子位点变量。将固定值、空间群关系和人工关联写成仿射映射，并把目标项的边界反推到来源变量。</p>
+<section id="p8" class="dense" data-title="人工精修中，哪些信息可以独立确定？"><header><b>Kailong PDF　1.0.0</b><span>可辨识性　 /　 Ctrl+R</span></header><h1>人工精修中，哪些信息可以独立确定？</h1><p class="lead">设 x 为勾选的独立参数，θ 为晶胞、各相尺度及原子位点变量。将固定值、空间群关系和人工关联写成仿射映射，并把目标项的边界反推到来源变量。</p>
 <div class="equation">θ = A x + b　　　J<sub>x</sub> = (∂G / ∂θ) A</div>
 <h2>正演与导数</h2>
 <p>按晶胞度量与周期性等效位置建立原子对。以占位率和探针散射权重归一化，计入数密度项、有限 Q 区间和窗函数。通过距离、散射权重、配对宽度和变换的链式求导，得到结构参数对曲线的影响。</p>
@@ -92,7 +92,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <h2>人工模式下的条件分布</h2>
 <p>取最优点 x₀、残差 e 与完整导数 J，近似残差为 e − J(x − x₀)。在有效边界内使用均匀先验，噪声方差使用逆伽马先验并积分消去。在 Student 型核的等密度切片内逐项更新四条链。独立阻尼按 Qdamp² 展开，抽样保持 Qdamp 的物理单位及均匀先验。后验只描述该点附近的局部模型，强非线性或触边时须用不同起点与约束复核。</p>
 <aside>随附的 Ni + Fe 两相同类模型回收试验得到 a = 3.55211 Å 和 2.87498 Å。原始设定分别为 3.55212 Å、2.87500 Å。参见操作手册第 16 页。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>08　 /　 14</b></footer></section>
-<section id="p9" class="dense" data-title="联合精修的两个域怎样相互约束？"><header><b>Kailong PDF　4.0.0rc1</b><span>双域模型　 /　 Ctrl+J</span></header><h1>联合精修的两个域怎样相互约束？</h1><p class="lead">设 x 表示两域共享的晶格、位点与微结构参数。每轮迭代用同一份 x 计算 G(r) 和衍射强度 I(d)。两域只在共享参数上交换约束，各自的尺度和实验响应单独处理。</p>
+<section id="p9" class="dense" data-title="联合精修的两个域怎样相互约束？"><header><b>Kailong PDF　1.0.0</b><span>双域模型　 /　 Ctrl+J</span></header><h1>联合精修的两个域怎样相互约束？</h1><p class="lead">设 x 表示两域共享的晶格、位点与微结构参数。每轮迭代用同一份 x 计算 G(r) 和衍射强度 I(d)。两域只在共享参数上交换约束，各自的尺度和实验响应单独处理。</p>
 <h2>归一化与权重</h2>
 <div class="equation">R<sub>P</sub> = ‖G − Ĝ‖₂ / ‖G‖₂　　R<sub>B</sub> = ‖W (I − Î)‖₂ / ‖W I‖₂<br>R<sub>joint</sub>² = (1 − w) R<sub>P</sub>² + w R<sub>B</sub>²　　0 ≤ w &lt; 1</div>
 <p>公式按训练点求值。输出乘 100，以百分数记录。W 的对角元为逐点标准差的倒数，缺少标准差时设为 1。默认求解线性损失。选择 soft_l1 时逐点缓和极端残差，仍按上式报告训练分数。</p>
@@ -106,7 +106,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <p>根据对称性列出反射，计算多重性和结构因子。固定角中子 TOF 模式另乘 d⁴，已校正强度模式省去此项。训练区内用线性投影消去切比雪夫背景，并求逐相非负尺度。所有反射依赖结构与峰形，单个峰没有独立强度旋钮。</p>
 <p>PDF 部分计算解析导数，早期允许 ATG 筛选，收尾恢复全部 Q 索引。Bragg 部分在允许边界内差分，每次扰动都重新估计尺度和背景。</p>
 <aside>误差分母不同，两个百分数只适合在各自域内比较。两域来自同一测次时，权重 w 是拟合策略。联合分数无法直接解释为独立似然或新的 PDF Rw。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>09　 /　 14</b></footer></section>
-<section id="p10" class="dense" data-title="尺寸和微应变怎样作用于峰形？"><header><b>Kailong PDF　4.0.0rc1</b><span>微结构　 /　 建模假设</span></header><h1>尺寸和微应变怎样作用于峰形？</h1><p class="lead">令 R 为原子对距离，z 为其在直晶轴 c 上的投影绝对值。D<sub>ab</sub> 和 D<sub>c</sub> 表示轴对称相干直径，ε 表示相应方向的均方根微应变。</p>
+<section id="p10" class="dense" data-title="尺寸和微应变怎样作用于峰形？"><header><b>Kailong PDF　1.0.0</b><span>微结构　 /　 建模假设</span></header><h1>尺寸和微应变怎样作用于峰形？</h1><p class="lead">令 R 为原子对距离，z 为其在直晶轴 c 上的投影绝对值。D<sub>ab</sub> 和 D<sub>c</sub> 表示轴对称相干直径，ε 表示相应方向的均方根微应变。</p>
 <h2>实空间振幅</h2>
 <div class="equation">ρ² = (R² − z²) / D<sub>ab</sub>² + z² / D<sub>c</sub>²<br>A = max(1 − ρ, 0)² (1 + ρ / 2) (1 − f)<sup>zL/c</sup></div>
 <p>椭球自相关包络在等径极限回到球形结果。固定直径为 0 时相应倒数置零。f 为每跨一层的失相干概率，L 为每晶胞层数。参考密度采用相同包络的角平均。另用 exp(−Qdamp²r²/2) 描述仪器振幅衰减。</p>
@@ -117,21 +117,21 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <div class="equation">(H / d)² = 8 ln 2 [s² + (1 − u) ε<sub>ab</sub>² + u ε<sub>c</sub>²]<br>+ (0.9 d)² [(1 − u) / D<sub>ab</sub>² + u / D<sub>c</sub>²]</div>
 <p>u 为反射法向与直晶轴 c 夹角的余弦平方。s 表示仪器相对标准差。这里选择 0.9 的尺寸系数、宽度平方合成和共用半高宽的对称伪 Voigt。尺寸估计依赖形状假设。需要用标样和独立尺寸证据交叉验证。</p>
 <p class="small">方法背景可参阅 <a href="https://arxiv.org/abs/cond-mat/0510679">Howell 等的球形有限尺寸包络 ↗</a>、<a href="https://journals.iucr.org/a/issues/2022/01/00/vk5047/index.html">IUCr 关于 Voigt 峰形对 PDF 影响的研究 ↗</a>和 <a href="https://www.diffpy.org/diffpy.pdfgui/manual.html">PDFgui 参数手册 ↗</a>。上述指数正则化、层间失配与联合宽度式为本程序选择的近似。</p><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>10　 /　 14</b></footer></section>
-<section id="p11" class="dense" data-title="平均晶胞与近邻距离能否同时精修？"><header><b>Kailong PDF　4.0.0rc1</b><span>P2 中子　 /　 适用范围</span></header><h1>平均晶胞与近邻距离能否同时精修？</h1><p class="lead">可以在同一次迭代中允许平均结构和局部环境有不同的自由度。此时应分别报告晶胞参数、局部有效中心、对应的假设和检验结果。</p>
+<section id="p11" class="dense" data-title="平均晶胞与近邻距离能否同时精修？"><header><b>Kailong PDF　1.0.0</b><span>P2 中子　 /　 适用范围</span></header><h1>平均晶胞与近邻距离能否同时精修？</h1><p class="lead">可以在同一次迭代中允许平均结构和局部环境有不同的自由度。此时应分别报告晶胞参数、局部有效中心、对应的假设和检验结果。</p>
 <figure><img style="width:auto;max-width:100%;max-height:96mm;margin:auto" src="joint-p2-local.png"><figcaption>图示为模拟 P2 设置。Mn–O 与 Mg–O 的中心和宽度栏显示初值。启用此项不构成任何实验上的分峰证据。</figcaption></figure>
 <h2>结构条件与假设</h2>
 <p>仅在指定 Na₀.₆₇Mg₀.₂₅Mn₀.₇₅O₂ 中子常规晶胞、五个独立位点及固定组成下开放。排除同一 Na 层距离过近的互斥配对。保持第一壳键方向，分别把 Mn–O 与 Mg–O 局部距离映射到两个可调中心。共用的局部方差取代上一页公式中的首项。</p>
 <p>Bragg 计算仍采用平均结构。局部距离可独立于平均结构的几何键长，因此导出的 CIF 单独用于其他程序时不会自动复现这一局部修正。</p>
 <h2>验证改善的来源</h2>
 <p>保留平均模型与局部模型的 PDF 单域和双域对照。对两者使用同一处理窗、样品和评价区间。检查其它配对残差及留出区。若两个中心仅由模型约束区分，报告为条件估计，并使用单配对的独立盲测检验分裂。</p><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>11　 /　 14</b></footer></section>
-<section id="p12" class="ext" data-title="任意位点对如何进入正向计算？"><header><b>Kailong PDF　4.0.0rc1</b><span>局部结构　 /　 模型与检验</span></header><h1>任意位点对如何进入正向计算？</h1><p class="lead">同一套平均晶胞可以对应多种局部环境。把某一组位点间距单独参数化，可以检验平均结构难以解释的短程差异。</p>
+<section id="p12" class="ext" data-title="任意位点对如何进入正向计算？"><header><b>Kailong PDF　1.0.0</b><span>局部结构　 /　 模型与检验</span></header><h1>任意位点对如何进入正向计算？</h1><p class="lead">同一套平均晶胞可以对应多种局部环境。把某一组位点间距单独参数化，可以检验平均结构难以解释的短程差异。</p>
 <figure><img src="pairs-linked.png"><figcaption>选定的周期像用起始距离分组。图中的两个宽度关联为一个自由度，局部中心分别估计。</figcaption></figure>
 <h2>从几何距离到局部距离</h2>
 <p>对每个晶相展开空间群和晶格平移。以不对称单元位点标签和区间 [l, h) 标记壳层。每轮计算中其成员固定。选中壳的几何距离 d 换为参数 μ，方向保留。其对 F(Q) 的振荡项按新的距离与宽度计算，再经同一 Q 窗映射到 G(r)。</p>
 <div class="equation">F<sub>ij</sub>(Q) ∝ w<sub>ij</sub>(Q) sin(Qμ) exp(−Q²σ²<sub>eff</sub>/2) / μ</div>
 <p>基础宽度 σ 替代该壳的本征展宽与相关运动项，微应变和 Qbroad 仍作用于总宽度。共享组把同类字段的导数合并到一个独立变量。未选择的原子对继续使用晶体几何。平均结构仍通过 Bragg 峰位和相对强度受到约束。</p>
 <aside>局部径向参数未强制三维闭合。给定的多个中心未必能由同一组三维坐标实现。用大胞、独立衍射数据或化学约束检验模型的几何可行性。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>12　 /　 14</b></footer></section>
-<section id="p13" class="ext" data-title="怎样检验混合位点的邻接偏好？"><header><b>Kailong PDF　4.0.0rc1</b><span>局部结构　 /　 模型与检验</span></header><h1>怎样检验混合位点的邻接偏好？</h1><p class="lead">若多个元素共享同一满占位置，平均占位可以相同，近邻分布仍可能不同。Kailong 用一个有界参数检验该子晶格第一壳的两体相关。</p>
+<section id="p13" class="ext" data-title="怎样检验混合位点的邻接偏好？"><header><b>Kailong PDF　1.0.0</b><span>局部结构　 /　 模型与检验</span></header><h1>怎样检验混合位点的邻接偏好？</h1><p class="lead">若多个元素共享同一满占位置，平均占位可以相同，近邻分布仍可能不同。Kailong 用一个有界参数检验该子晶格第一壳的两体相关。</p>
 <figure><img style="max-height:65mm" src="pairs-order.png"><figcaption>演示中的 α = −0.1 只是输入示例。组成固定时，界面会给出概率允许的物理范围。</figcaption></figure>
 <h2>固定组分的配对概率</h2>
 <div class="equation">P(i, j) = (1 − α) pᵢ pⱼ + α pᵢ δᵢⱼ</div>
@@ -140,7 +140,7 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <h2>怎样判断模型有效</h2>
 <p>固定占位，依次对比随机混合、共享宽度的局部模型和可变 α 模型。记录训练和留出误差、截断区间与触界项。必要时在多个 α 固定值下重新优化其余参数，检查误差曲线的平坦程度。</p>
 <aside>α 在下界仅说明该模型倾向更强的异类邻接。有关短程有序指标的背景可查阅<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11194554/">化学短程有序研究</a>。上式是软件当前使用的受限参数化。</aside><footer><span><a href="#p1">返回目录</a>　 /　 方法与验证</span><b>13　 /　 14</b></footer></section>
-<section id="p14" class="ext" data-title="一维 PDF 怎样约束三维原子盒？"><header><b>Kailong PDF　4.0.0rc1</b><span>局部结构　 /　 模型与检验</span></header><h1>一维 PDF 怎样约束三维原子盒？</h1><p class="lead">显式原子盒保留三维周期坐标。对有限尺寸、成分和密度已给定的构型，用随机试移搜索符合 PDF 与近邻约束的候选解。</p>
+<section id="p14" class="ext" data-title="一维 PDF 怎样约束三维原子盒？"><header><b>Kailong PDF　1.0.0</b><span>局部结构　 /　 模型与检验</span></header><h1>一维 PDF 怎样约束三维原子盒？</h1><p class="lead">显式原子盒保留三维周期坐标。对有限尺寸、成分和密度已给定的构型，用随机试移搜索符合 PDF 与近邻约束的候选解。</p>
 <figure><img src="box-3d.png"><figcaption>显式 Ar 模拟数据。可旋转、选中原子并查看邻居，判断是否有不合理的近距接触。</figcaption></figure>
 <h2>从一颗原子到整条曲线</h2>
 <p>按元素对累计带权距离直方图，使用平滑截断与同样处理的均匀密度基线。正弦变换后乘入各探针的散射因子权重、统一展宽和实验 Q 窗。对每次小位移只更新受影响的邻接项，终点重新累计全盒，检查增量与完整计算是否一致。</p>

@@ -12,7 +12,7 @@ license = {file = "LICENSE"}
 requires-python = ">=3.11"
 authors = [{name = "Kailong PDF contributors"}]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: POSIX :: Linux",
   "Programming Language :: Python :: 3 :: Only",

@@ -13,7 +13,7 @@ def _find_root():
         return here/'_kailong_assets'
     return here.parent
 ROOT=_find_root()
-VERSION='4.0.0rc1'
+VERSION='1.0.0'
 PROBES={'xray':'X 射线','neutron':'中子','electron':'电子'}
 def cache_dir():
     cands=[ROOT/'.cache'] if ROOT.name!='_kailong_assets' else []
