@@ -2,6 +2,7 @@
 import unittest
 import numpy as np
 from scipy.optimize import least_squares
+import _src  # noqa: F401
 from test_layerlab import P2
 import layerlab as L
 import p2_kernel as K

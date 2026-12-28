@@ -887,8 +887,8 @@ class Main(wx.Frame):
             (self.temp/'job.json').write_bytes(P.encode(job))
             exe=Path(sys.executable)
             with (self.temp/'log.txt').open('wb') as fp:
-                self.task=subprocess.Popen([str(exe),'-B','-X','utf8',str(P.ROOT/'project.py'),str(self.temp)],
-                    cwd=P.ROOT,stdout=fp,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
+                self.task=subprocess.Popen([str(exe),'-B','-X','utf8',str(Path(P.__file__).resolve()),str(self.temp)],
+                    cwd=P.ROOT,env=P.subprocess_env(),stdout=fp,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
         except Exception as ex:
             self.job.cleanup();self.task=None;self.warn('计算进程启动失败。\n'+str(ex));return
         self.busy(True);self.started=time.time();self.gauge.SetValue(0);self.last_progress=''

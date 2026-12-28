@@ -65,10 +65,11 @@ internal static class Kailong
                 return Error("请将 KAILONG_GSAS 设为 GSAS-II 的 App 目录。详见 docs 中的用户操作手册。");
             app = Path.GetFullPath(app.Trim().Trim('"'));
             string exe = Path.Combine(app, "pythonw.exe");
-            string script = Path.Combine(root, "kailong.py");
+            string src = Path.Combine(root, "src");
+            string script = Path.Combine(src, "kailong.py");
 
             if (!File.Exists(script))
-                return Error("程序文件不完整。请将整个压缩包解压后，在同一目录保留 kailong.exe 和 kailong.py。");
+                return Error("程序文件不完整。请将整个压缩包解压后，在同一目录保留 Kailong.exe 和 src 目录。");
             if (!File.Exists(exe) || !File.Exists(Path.Combine(app, "python.exe")))
                 return Error("未找到 GSAS-II 的 Python 环境。\n\n" + app +
                     "\n\n请将 KAILONG_GSAS 设为含 python.exe 和 pythonw.exe 的 GSAS-II App 目录。");
@@ -83,7 +84,7 @@ internal static class Kailong
             start.CreateNoWindow = true;
             var env = start.EnvironmentVariables;
             env.Remove("PYTHONHOME");
-            env.Remove("PYTHONPATH");
+            env["PYTHONPATH"] = src;
             env["KAILONG_GSAS"] = app;
             env["PYTHONUTF8"] = env["PYTHONNOUSERSITE"] = "1";
             env["OPENBLAS_NUM_THREADS"] = env["OMP_NUM_THREADS"] = env["MKL_NUM_THREADS"] = "1";

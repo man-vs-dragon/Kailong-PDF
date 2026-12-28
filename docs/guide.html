@@ -67,11 +67,11 @@ code{font:10pt Consolas;color:#106960}sub,sup{font-size:.7em;line-height:0}.equa
 <table><tr><th>命令</th><th>输出与用途</th></tr>
 <tr><td><code>kailong.cmd --verify</code></td><td>从独立积分开始校验合成 Ni、分峰控制、后验与 ATG 步骤。</td></tr>
 <tr><td><code>kailong.cmd --test</code></td><td>检查导数、参数约束、读谱及工程往返等。未设置 ASE 时选测项目跳过。</td></tr>
-<tr><td><code>python verify_demo.py --out output/run1</code></td><td>把此次验证输出保存在新目录，包含 summary.json 及分项原始表。</td></tr>
+<tr><td><code>python src/verify_demo.py --out output/run1</code></td><td>把此次验证输出保存在新目录，包含 summary.json 及分项原始表。</td></tr>
 <tr><td><code>kailong.cmd --ui-test</code></td><td>在 Windows 上运行桌面交互与导出检查。</td></tr></table>
-<h2>对应源码与公式</h2><p>在 <code>v3_atg.py</code> 查找 <code>atg()</code>，它采用文献 [1] 中共享索引张量的切分秩下界。对角张量有 d 项，q 是同余位数，b 是分母位数，均与散射矢量 Q 区分。</p>
+<h2>对应源码与公式</h2><p>在 <code>src/v3_atg.py</code> 查找 <code>atg()</code>，它采用文献 [1] 中共享索引张量的切分秩下界。对角张量有 d 项，q 是同余位数，b 是分母位数，均与散射矢量 Q 区分。</p>
 <div class="equation">R ≥ (1 − ε²) d · [q − log₂(1 + ε / √(1 − ε²))] / (q + b)</div>
-<p class="small"><code>atg_solver.py</code> 的 F9 路径默认 b = 0、q = 8。对角掩码实际秩 d − m 可直接计算，下界是保守约束。<code>chain_diagnostics.py</code> 计算诊断量，<code>inference.py</code> 执行后验采样，<code>v3_split.py</code> 计算模型权重和回收率。</p>
+<p class="small"><code>src/atg_solver.py</code> 的 F9 路径默认 b = 0、q = 8。对角掩码实际秩 d − m 可直接计算，下界是保守约束。<code>src/chain_diagnostics.py</code> 计算诊断量，<code>src/inference.py</code> 执行后验采样，<code>src/v3_split.py</code> 计算模型权重和回收率。</p>
 <h2>方法文献与软件说明</h2>
 <p class="small"><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex">[1] OpenAI. Arithmetic tensor geometry. 2026 年 12 月预印本，thm:robust-cut-rank ↗</a></p>
 <p class="small"><a href="https://doi.org/10.1214/20-BA1221">[2] Vehtari 等. 秩归一化及折叠 R̂ 诊断，Bayesian Analysis，2021 ↗</a>　<a href="https://mc-stan.org/posterior/reference/rhat.html">实现说明 ↗</a></p>

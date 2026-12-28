@@ -6,6 +6,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import manual as M
 from manual_kernel import Model
 import project as P

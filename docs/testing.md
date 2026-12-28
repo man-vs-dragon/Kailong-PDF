@@ -46,10 +46,10 @@ The verification script regenerates the synthetic Ni input, fits the bundled exa
 For an interactive desktop check or retained verification files, activate the GSAS-II Python environment with its library paths first. Confirm `python` refers to that environment. Choose a new output path for each retained run.
 
 ```powershell
-python -B -X utf8 ui_smoke.py
-python -B -X utf8 manual_ui_check.py
-python -B -X utf8 joint_ui_check.py
-python -B -X utf8 verify_demo.py --out output/ni-check
+python -B -X utf8 tests/ui/ui_smoke.py
+python -B -X utf8 tests/ui/manual_ui_check.py
+python -B -X utf8 tests/ui/joint_ui_check.py
+python -B -X utf8 src/verify_demo.py --out output/ni-check
 ```
 
 All three UI checks need a Windows desktop session. They cover fit workers, posterior views, rank diagnostics, reciprocal-space display, tables, help, export, site editing, invalid entries, constraints, phase changes, profile additivity, paired history and continuation. Run them with `.\kailong.cmd --ui-test`. The last command writes `summary.json` and associated results to the chosen directory.

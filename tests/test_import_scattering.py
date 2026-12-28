@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+import _src  # noqa: F401
 import gppd
 import qwindows
 import scatterio

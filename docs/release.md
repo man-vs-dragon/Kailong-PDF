@@ -4,11 +4,11 @@ The release script has no upload, tagging or publishing step. Work from a local 
 
 ## Check or regenerate documentation
 
-The application reads the manuals from `docs/`. Source pages are [manual.html](manual.html) and [guide.html](guide.html). To refresh the synthetic screenshots, run `python -B -X utf8 ui_smoke.py --screenshots docs` from an activated GSAS-II environment. With Edge and the [documentation dependencies](../requirements-docs.txt) installed, run `python -B -X utf8 tools/build_manual.py`. Inspect the PDF outlines, internal links, Chinese text, units and page breaks. Regeneration is optional for an unchanged checkout.
+The application reads the manuals from `docs/`. Source pages are [manual.html](manual.html) and [guide.html](guide.html). To refresh the synthetic screenshots, run `python -B -X utf8 tests/ui/ui_smoke.py --screenshots docs` from an activated GSAS-II environment. With Edge and the [documentation dependencies](../requirements-docs.txt) installed, run `python -B -X utf8 tools/build_manual.py`. Inspect the PDF outlines, internal links, Chinese text, units and page breaks. Regeneration is optional for an unchanged checkout.
 
-Run `python -B -X utf8 manual_ui_check.py --screenshots output/dialog` for the manual editor. Copy the editor, occupancy and ties images to `docs/` after checking the labels.
+Run `python -B -X utf8 tests/ui/manual_ui_check.py --screenshots output/dialog` for the manual editor. Copy the editor, occupancy and ties images to `docs/` after checking the labels.
 
-Run `python -B -X utf8 joint_ui_check.py --screenshots output/joint` for the joint editor. Use the synthetic default and P2 views in the manual. The paired result figure comes from the main desktop check.
+Run `python -B -X utf8 tests/ui/joint_ui_check.py --screenshots output/joint` for the joint editor. Use the synthetic default and P2 views in the manual. The paired result figure comes from the main desktop check.
 
 ## Package
 

@@ -1,5 +1,6 @@
 import unittest
 import numpy as np
+import _src  # noqa: F401
 import atg_p2 as A
 import p2_kernel as K
 import p2_registry as M

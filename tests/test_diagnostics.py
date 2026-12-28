@@ -1,6 +1,7 @@
 import unittest
 
 import numpy as np
+import _src  # noqa: F401
 from chain_diagnostics import diagnostics, efficiency, sampling_flags
 
 

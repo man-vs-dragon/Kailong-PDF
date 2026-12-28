@@ -6,6 +6,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
+import _src  # noqa: F401
 import layerlab as layer
 
 

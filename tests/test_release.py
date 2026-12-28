@@ -9,14 +9,15 @@ import unittest
 import zipfile
 
 from tools.build_release import ROOT, bundle, review
+import _src  # noqa: F401
 from project import VERSION
 
 
 class ReleaseFiles(unittest.TestCase):
     def test_release_metadata_and_internal_links(self):
         manifest=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['tool']['kailong']['release']
-        names=set(manifest['required'])|{'pyproject.toml','project.py'}
-        for pattern in ('*.py','*.md','requirements*.txt','docs/*.md','tests/*.py','tools/*.py','docs/*.png'):
+        names=set(manifest['required'])|{'pyproject.toml','src/project.py'}
+        for pattern in ('*.py','*.md','requirements*.txt','src/*.py','docs/*.md','tests/*.py','tests/ui/*.py','tools/*.py','docs/*.png','.github/workflows/*.yml'):
             names.update(p.relative_to(ROOT).as_posix() for p in ROOT.glob(pattern))
         files={n:(ROOT/n).read_bytes() for n in names}
         self.assertEqual(review(files),'Kailong-PDF-'+VERSION)

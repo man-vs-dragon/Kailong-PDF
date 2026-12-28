@@ -1,6 +1,7 @@
 """Numerical checks for the shared-index contraction used by F9 and P2."""
 import unittest
 import numpy as np
+import _src  # noqa: F401
 import atg_solver as A
 import project as P
 import userfit as U

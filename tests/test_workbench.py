@@ -4,6 +4,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import project as P
 import qwindows
 

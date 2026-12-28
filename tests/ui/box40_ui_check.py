@@ -8,10 +8,10 @@ from unittest.mock import patch
 
 import wx
 
+from ui_smoke import capture
 import box40
 from box40_dialog import BoxDialog, BoxResults
 import project as P
-from ui_smoke import capture
 
 
 def check(folder=None):

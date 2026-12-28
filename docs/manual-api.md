@@ -120,7 +120,7 @@ import sys
 
 def manual(*args):
     p = subprocess.run(
-        [sys.executable, "-B", "-X", "utf8", "kailong_cli.py", "manual", *args],
+        [sys.executable, "-B", "-X", "utf8", "src/kailong_cli.py", "manual", *args],
         capture_output=True, encoding="utf-8",
     )
     if not p.stdout.strip():

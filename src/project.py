@@ -4,9 +4,16 @@ from copy import deepcopy
 from datetime import datetime
 from tempfile import TemporaryDirectory,NamedTemporaryFile
 import base64,io,json,os,sys,traceback,zipfile
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 VERSION='4.0.0rc1'
 PROBES={'xray':'X 射线','neutron':'中子','electron':'电子'}
+def subprocess_env():
+    env=os.environ.copy()
+    here=str(Path(__file__).resolve().parent)
+    parts=[p for p in env.get('PYTHONPATH','').split(os.pathsep) if p]
+    if here not in parts:
+        env['PYTHONPATH']=os.pathsep.join([here,*parts]) if parts else here
+    return env
 def read_json(p):
     return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 def encode(data):

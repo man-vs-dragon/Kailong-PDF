@@ -4,7 +4,7 @@ Reports and contributions in English or Chinese are welcome. See the [code of co
 
 ## Reproduce the observation
 
-Choose the application bug, unexpected scientific result or feature request form. Include the smallest shareable example. The bundled Ni example and the generators in [examples_synthetic.py](examples_synthetic.py) are good starting points. Saved projects can contain spectra, structures and fitted results. Check every attachment before sharing it.
+Choose the application bug, unexpected scientific result or feature request form. Include the smallest shareable example. The bundled Ni example and the generators in [src/examples_synthetic.py](src/examples_synthetic.py) are good starting points. Saved projects can contain spectra, structures and fitted results. Check every attachment before sharing it.
 
 For a numerical discrepancy, specify the data quantity and units, preprocessing, probe, fit grid, model, constraints and uncertainty assumptions. When comparing Rw, also report how residuals were normalized and weighted. An independent reference or a recovery test with known input is especially useful.
 

@@ -11,4 +11,4 @@ Kailong PDF calls software installed in the user's own environment. The source a
 | [wxPython](https://wxpython.org/), [Matplotlib](https://matplotlib.org/) | Native user interface and plots. |
 | [Microsoft Edge](https://www.microsoft.com/edge), [pypdf](https://github.com/py-pdf/pypdf), [Microsoft C# compiler](https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-options/) | Local generation of documentation and the Windows launcher. |
 
-Consult each upstream project for its terms and citation guidance. Related programs listed in the [comparison](docs/related-projects.md) are references. No endorsement or affiliation is implied. The synthetic CIFs, signals and generation parameters are recorded in [examples_synthetic.py](examples_synthetic.py).
+Consult each upstream project for its terms and citation guidance. Related programs listed in the [comparison](docs/related-projects.md) are references. No endorsement or affiliation is implied. The synthetic CIFs, signals and generation parameters are recorded in [src/examples_synthetic.py](src/examples_synthetic.py).

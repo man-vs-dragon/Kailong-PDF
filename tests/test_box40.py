@@ -9,6 +9,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import box40 as B
 import box40_cli as CLI
 import project as P

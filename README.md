@@ -63,7 +63,7 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 | 目的 | 资料 |
 | --- | --- |
 | 学习精修 | [30 页操作手册](docs/Kailong-Manual-zh-CN.pdf) · [Ni 精修与后验](notebooks/Demo.ipynb) · [P2 对照](notebooks/Benchmark.ipynb) |
-| 复核算法 | [14 页方法讲义](docs/Kailong-PDF.pdf) · [相关方法与软件](docs/related-projects.md) · [合成数据生成](examples_synthetic.py) · [数值基准](docs/synthetic-reference.json) |
+| 复核算法 | [14 页方法讲义](docs/Kailong-PDF.pdf) · [相关方法与软件](docs/related-projects.md) · [合成数据生成](src/examples_synthetic.py) · [数值基准](docs/synthetic-reference.json) |
 | 安装与开发 | [桌面依赖](requirements.txt) · [可选 ASE](requirements-ase.txt) · [测试方法](docs/testing.md) · [本地打包](docs/release.md) |
 | 参与项目 | [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [问题报告](SECURITY.md) · [路线图](ROADMAP.md) · [更新记录](CHANGELOG.md) |
 
