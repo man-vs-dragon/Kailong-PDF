@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import sys
 import tempfile
 
 for key in ('MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS'):
@@ -95,10 +96,10 @@ def check(out):
     print(txt)
 
 
-if __name__=='__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,help='New folder to retain the fitted curves and diagnostics.')
-    opts=parser.parse_args()
+    opts=parser.parse_args(argv)
     if opts.out is not None:
         if opts.out.exists():
             parser.error('Output already exists. Choose a new folder.')
@@ -107,3 +108,8 @@ if __name__=='__main__':
     else:
         with tempfile.TemporaryDirectory() as folder:
             check(Path(folder))
+    return 0
+
+
+if __name__=='__main__':
+    sys.exit(main())

@@ -5,9 +5,8 @@ import sys,io,re,zipfile
 import xml.etree.ElementTree as ET
 import numpy as np
 
-APP=Path(sys.executable).resolve().parent
-for p in (APP/'GSAS-II', APP/'GSAS-II'/'GSASII'):
-    if str(p) not in sys.path:sys.path.insert(0,str(p))
+import project as _P
+_P.add_gsas_paths()
 
 @dataclass
 class Source:

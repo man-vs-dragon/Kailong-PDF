@@ -71,6 +71,14 @@ Run the two-phase example in PowerShell. Each output directory must be new.
 .\kailong.cmd manual run --config output/model/config.json --out output/mix
 ```
 
+You can also install with `pip` on Windows or Linux (inside your GSAS-II Python environment, or with `KAILONG_GSAS` pointing to your GSAS-II folder):
+
+```bash
+pip install .            # core CLI (optional extras: [io], [cif], [gui], [ase], [all])
+kailong --doctor
+kailong-gui              # requires wxPython and matplotlib
+```
+
 Open `output/mix/project.klproj` with **Ctrl+O**. See the [manual protocol](docs/manual-api.md), [JSON schema](docs/manual.schema.json) and [joint commands](docs/joint-api.md) for scripted refinements. Run `.\kailong.cmd --verify` to repeat the synthetic controls.
 
 ## References and development

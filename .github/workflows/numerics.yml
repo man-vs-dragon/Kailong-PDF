@@ -38,6 +38,13 @@ jobs:
         run: python -m compileall -q .
       - name: Release metadata, local links and archive layout
         run: python -B -X utf8 -m unittest discover -s tests -p test_release.py -v
+      - name: Packaging and pip entry points
+        run: python -B -X utf8 -m unittest discover -s tests -p test_packaging.py -v
+      - name: Smoke-test pip install and CLI
+        run: |
+          python -m pip install --no-deps .
+          kailong --version
+          python -m kailong_cli --version
       - name: Scattering formats and units
         run: python -B -X utf8 -m unittest discover -s tests -p test_import_scattering.py -v
       - name: First-shell model selection

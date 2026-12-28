@@ -15,9 +15,11 @@ import project as P
 def doctor():
     """Print runtime information only. No network requests or environment changes."""
     import ase_bridge
-    print(f"Kailong PDF {P.VERSION}   Python {platform.python_version()}   {platform.machine()}")
+    P.add_gsas_paths()
+    os.environ.setdefault('MPLCONFIGDIR', str(P.cache_dir()))
+    print(f"Kailong PDF {P.VERSION}   Python {platform.python_version()}   {platform.system()} {platform.machine()}")
     ok = True
-    for name, required in [('numpy',True),('scipy',True),('wx',True),('matplotlib',True),
+    for name, required in [('numpy',True),('scipy',True),('wx',False),('matplotlib',False),
                            ('CifFile',True),('userfit',True),('PIL',False),('h5py',False)]:
         label = 'GSAS-II + Kailong solver' if name=='userfit' else name
         try:
@@ -126,7 +128,11 @@ def parse(argv):
     return opts
 
 
-def main(argv):
+def main(argv=None):
+    argv=list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0]=='gui':
+        import kailong
+        return kailong.main(argv[1:]) or 0
     if argv and argv[0]=='box':
         import box40_cli
         return box40_cli.main(argv[1:])
@@ -148,7 +154,11 @@ def main(argv):
     return 0
 
 
-if __name__=='__main__':
+def console_main(argv=None):
     for key in ('MKL_NUM_THREADS','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS'):
         os.environ[key]='1'
-    sys.exit(main(sys.argv[1:]))
+    return main(sys.argv[1:] if argv is None else argv)
+
+
+if __name__=='__main__':
+    sys.exit(console_main())

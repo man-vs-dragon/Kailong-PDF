@@ -3,10 +3,50 @@ from pathlib import Path
 from copy import deepcopy
 from datetime import datetime
 from tempfile import TemporaryDirectory,NamedTemporaryFile
-import base64,io,json,os,sys,traceback,zipfile
-ROOT=Path(__file__).resolve().parents[1]
+import base64,io,json,os,sys,tempfile,traceback,zipfile
+_DLL_HANDLES=[]
+def _find_root():
+    here=Path(__file__).resolve().parent
+    if (here.parent/'example'/'synthetic_Ni.cif').is_file():
+        return here.parent
+    if (here/'_kailong_assets'/'example'/'synthetic_Ni.cif').is_file():
+        return here/'_kailong_assets'
+    return here.parent
+ROOT=_find_root()
 VERSION='4.0.0rc1'
 PROBES={'xray':'X 射线','neutron':'中子','electron':'电子'}
+def cache_dir():
+    cands=[ROOT/'.cache'] if ROOT.name!='_kailong_assets' else []
+    if sys.platform=='win32':
+        cands.append((Path(os.environ.get('LOCALAPPDATA') or Path.home()/'AppData'/'Local'))/'kailong-pdf'/'cache')
+    else:
+        cands.append((Path(os.environ.get('XDG_CACHE_HOME') or Path.home()/'.cache'))/'kailong-pdf')
+    cands.append(Path(tempfile.gettempdir())/'kailong')
+    for path in cands:
+        try:
+            path.mkdir(parents=True,exist_ok=True)
+            return path
+        except OSError:
+            pass
+    return Path(tempfile.gettempdir())
+def add_gsas_paths():
+    override=os.environ.get('KAILONG_GSAS','').strip().strip('"')
+    exe=Path(sys.executable).resolve()
+    bases=[Path(override)] if override else []
+    bases.extend([exe.parent,Path(sys.prefix).resolve()])
+    if len(exe.parents)>=2:bases.append(exe.parents[1])
+    seen=set()
+    for base in bases:
+        try:res=base.resolve()
+        except OSError:continue
+        if res in seen or not res.is_dir():continue
+        seen.add(res)
+        for cand in (res,res/'GSAS-II',res/'GSAS-II'/'GSASII'):
+            if (cand/'GSASII').is_dir() or (cand.name=='GSASII' and (cand/'GSASIIElem.py').is_file()):
+                if str(cand) not in sys.path:sys.path.insert(0,str(cand))
+        if os.name=='nt' and (res/'Library'/'bin').is_dir() and hasattr(os,'add_dll_directory'):
+            dll=str(res/'Library'/'bin')
+            if dll not in _DLL_HANDLES:_DLL_HANDLES.extend((os.add_dll_directory(dll),dll))
 def subprocess_env():
     env=os.environ.copy()
     here=str(Path(__file__).resolve().parent)

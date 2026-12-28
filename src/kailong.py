@@ -3,11 +3,8 @@ from pathlib import Path
 import os,sys,tempfile,subprocess,traceback,time,ctypes
 from copy import deepcopy
 import project as P
-CACHE=P.ROOT/'.cache'
-try:CACHE.mkdir(exist_ok=True)
-except OSError:
-    CACHE=Path(tempfile.gettempdir())/'kailong';CACHE.mkdir(exist_ok=True)
-os.environ['MPLCONFIGDIR']=str(CACHE)
+CACHE=P.cache_dir()
+os.environ.setdefault('MPLCONFIGDIR',str(CACHE))
 for k in ['OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','OMP_NUM_THREADS']:os.environ[k]='1'
 if sys.stdout is None:sys.stdout=open(os.devnull,'w',encoding='utf8')
 if sys.stderr is None:sys.stderr=open(CACHE/'last-error.log','w',encoding='utf8',buffering=1)
@@ -30,7 +27,9 @@ class Drop(wx.FileDropTarget):
 class Main(wx.Frame):
     def __init__(self,path=None):
         super().__init__(None,title='kailong',style=wx.DEFAULT_FRAME_STYLE)
-        self.SetFont(font());self.SetBackgroundColour(WHITE);self.SetIcon(wx.Icon(str(P.ROOT/'kailong.ico'),wx.BITMAP_TYPE_ICO))
+        self.SetFont(font());self.SetBackgroundColour(WHITE)
+        ico=P.ROOT/'kailong.ico'
+        if ico.is_file():self.SetIcon(wx.Icon(str(ico),wx.BITMAP_TYPE_ICO))
         area=wx.Display(0).GetClientArea()
         self.SetSize(min(self.FromDIP(1490),area.width-16),min(self.FromDIP(925),area.height-16))
         self.SetMinSize((min(dip(self,990),area.width-16),min(dip(self,610),area.height-16)))
@@ -173,10 +172,13 @@ class Main(wx.Frame):
         self.SetMenuBar(self.mb)
     def make_top(self):
         w=self.top;w.SetBackgroundColour(NAVY);s=bx(True);w.SetSizer(s);pad(s,self,15)
-        img=wx.Icon(str(P.ROOT/'kailong.ico'),wx.BITMAP_TYPE_ICO,dip(self,32),dip(self,32))
-        logo=wx.Bitmap();logo.CopyFromIcon(img);mid(s,wx.StaticBitmap(w,bitmap=logo))
-        pad(s,self,7);brand=text(w,'kailong',17,True,WHITE)
-        brand.SetFont(font(17,True,'Segoe UI'));mid(s,brand)
+        ico=P.ROOT/'kailong.ico'
+        if ico.is_file():
+            img=wx.Icon(str(ico),wx.BITMAP_TYPE_ICO,dip(self,32),dip(self,32))
+            logo=wx.Bitmap();logo.CopyFromIcon(img);mid(s,wx.StaticBitmap(w,bitmap=logo))
+            pad(s,self,7)
+        brand=text(w,'kailong',17,True,WHITE)
+        brand.SetFont(font(17,True,'Segoe UI' if sys.platform=='win32' else ''));mid(s,brand)
         def sep():mid(s,vrule(w,'#3C5C6A',22),12)
         def action(lab,fn,ic,hint,wide=0):
             b=Btn(w,lab,fn,ic,'header',hint,width=wide,h=33,sz=10)
@@ -837,7 +839,10 @@ class Main(wx.Frame):
         if candidate:self.add(candidate)
     def manual(self,filename='Kailong-Manual-zh-CN.pdf'):
         path=P.ROOT/'docs'/filename
-        try:os.startfile(str(path))
+        try:
+            if hasattr(os,'startfile'):os.startfile(str(path))
+            elif path.is_file():subprocess.Popen(['open' if sys.platform=='darwin' else 'xdg-open',str(path)])
+            else:raise OSError('missing')
         except OSError:
             import webbrowser
             html=path.with_name('guide.html' if filename=='Kailong-PDF.pdf' else 'manual.html')
@@ -888,7 +893,7 @@ class Main(wx.Frame):
             exe=Path(sys.executable)
             with (self.temp/'log.txt').open('wb') as fp:
                 self.task=subprocess.Popen([str(exe),'-B','-X','utf8',str(Path(P.__file__).resolve()),str(self.temp)],
-                    cwd=P.ROOT,env=P.subprocess_env(),stdout=fp,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
+                    cwd=P.ROOT,env=P.subprocess_env(),stdout=fp,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except Exception as ex:
             self.job.cleanup();self.task=None;self.warn('计算进程启动失败。\n'+str(ex));return
         self.busy(True);self.started=time.time();self.gauge.SetValue(0);self.last_progress=''
@@ -956,16 +961,19 @@ class Main(wx.Frame):
             if not self.maybe_save():e.Veto();return
         else:self.cancel()
         self.Destroy()
-def main(args):
+def main(args=None):
+    args=list(sys.argv[1:] if args is None else args)
     app=wx.App(False)
     app.SetAppName('kailong')
     def handler(t,v,tb):
         msg=''.join(traceback.format_exception(t,v,tb))
         with (CACHE/'last-error.log').open('a',encoding='utf-8') as f:f.write(msg)
-        if wx.GetApp():wx.MessageBox('操作未完成。\n'+str(v)[:360]+'\n详细信息已写入 .cache/last-error.log。','kailong',wx.OK|wx.ICON_ERROR)
+        if wx.GetApp():wx.MessageBox('操作未完成。\n'+str(v)[:360]+'\n详细信息已写入 '+str(CACHE/'last-error.log')+'。','kailong',wx.OK|wx.ICON_ERROR)
     sys.excepthook=handler
     window=Main(Path(args[0]) if args and args[0].lower().endswith('.klproj') else None)
     app.SetTopWindow(window);window.Show()
     if args and not args[0].lower().endswith('.klproj'):wx.CallAfter(window.import_data,args)
     app.MainLoop()
-if __name__=='__main__':main(sys.argv[1:])
+def console_main(args=None):
+    return main(args)
+if __name__=='__main__':console_main()
