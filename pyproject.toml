@@ -19,16 +19,15 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Chemistry",
   "Topic :: Scientific/Engineering :: Physics",
 ]
-# Core numerical dependencies only; GSAS-II is installed outside PyPI.
-dependencies = ["numpy>=1.26", "scipy>=1.11"]
+# Core numerical and CIF dependencies; GSAS-II is installed outside PyPI.
+dependencies = ["numpy>=1.26", "scipy>=1.11", "PyCifRW>=4.4"]
 
 [project.optional-dependencies]
 io = ["Pillow>=10", "h5py>=3.10"]
-cif = ["PyCifRW>=4.4"]
-gui = ["wxPython>=4.2", "matplotlib>=3.8", "PyCifRW>=4.4", "Pillow>=10", "h5py>=3.10"]
+gui = ["wxPython>=4.2", "matplotlib>=3.8", "Pillow>=10", "h5py>=3.10"]
 ase = ["ase>=3.23"]
 docs = ["pypdf>=5"]
-all = ["wxPython>=4.2", "matplotlib>=3.8", "PyCifRW>=4.4", "Pillow>=10", "h5py>=3.10", "ase>=3.23"]
+all = ["wxPython>=4.2", "matplotlib>=3.8", "Pillow>=10", "h5py>=3.10", "ase>=3.23"]
 
 [project.scripts]
 kailong = "kailong_cli:console_main"

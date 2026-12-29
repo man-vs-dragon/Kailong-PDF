@@ -16,6 +16,12 @@ RUNTIME_ASSETS = (
     'docs/manual.schema.json', 'docs/joint.schema.json',
     'docs/manual.html', 'docs/guide.html',
     'docs/Kailong-Manual-zh-CN.pdf', 'docs/Kailong-PDF.pdf',
+    'docs/ase40-defects.png', 'docs/atg.png', 'docs/bayes.png', 'docs/box-3d.png',
+    'docs/box-settings.png', 'docs/desktop.png', 'docs/fq.png', 'docs/import.png',
+    'docs/joint-default.png', 'docs/joint-p2-local.png', 'docs/joint-results.png',
+    'docs/local-results.png', 'docs/manual-editor.png', 'docs/manual-mix.png',
+    'docs/manual-occupancy.png', 'docs/p2.png', 'docs/pairs-linked.png',
+    'docs/pairs-order.png', 'docs/pairs-start.png', 'docs/structure.png',
 )
 SDIST_EXTRA = ('tools/build_backend.py', 'LICENSE', 'README.md', 'README.en.md', *RUNTIME_ASSETS)
 

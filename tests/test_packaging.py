@@ -8,6 +8,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 import tarfile
@@ -27,6 +28,8 @@ class PackagingTests(unittest.TestCase):
     def test_pyproject_layout(self):
         cfg = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))
         self.assertEqual(cfg['build-system']['build-backend'], 'build_backend')
+        deps = {re.split(r'[<>=!~;\s]', d, 1)[0] for d in cfg['project']['dependencies']}
+        self.assertTrue({'numpy', 'scipy', 'PyCifRW'} <= deps)
         self.assertEqual(cfg['project']['scripts']['kailong'], 'kailong_cli:console_main')
         self.assertEqual(cfg['project']['scripts']['kailong-verify'], 'verify_demo:main')
         self.assertEqual(cfg['project']['gui-scripts']['kailong-gui'], 'kailong:console_main')
@@ -84,8 +87,16 @@ class PackagingTests(unittest.TestCase):
                     self.assertIn('kailong-gui = kailong:console_main', ep)
                     rec_name = next(n for n in names if n.endswith('.dist-info/RECORD'))
                     rec = {row[0]: (row[1], row[2]) for row in csv.reader(io.StringIO(zf.read(rec_name).decode('utf-8'))) if row}
-                    for rel in ('kailong.ico', 'example/synthetic_Ni.cif', 'docs/manual.schema.json'):
+                    html_refs = set()
+                    for page in ('manual.html', 'guide.html'):
+                        text = (ROOT / 'docs' / page).read_text(encoding='utf-8')
+                        for target in re.findall(r'(?:src|href)=["\']([^"\']+)["\']', text):
+                            if '://' not in target and not target.startswith('#'):
+                                html_refs.add(f'docs/{target.split("#", 1)[0]}')
+                    self.assertGreaterEqual(len(html_refs), 20)
+                    for rel in ('kailong.ico', 'example/synthetic_Ni.cif', 'docs/manual.schema.json', *sorted(html_refs)):
                         arc = f'_kailong_assets/{rel}'
+                        self.assertIn(arc, names)
                         blob = zf.read(arc)
                         digest = 'sha256=' + base64.urlsafe_b64encode(hashlib.sha256(blob).digest()).rstrip(b'=').decode('ascii')
                         self.assertEqual(rec[arc], (digest, str(len(blob))))
@@ -94,7 +105,7 @@ class PackagingTests(unittest.TestCase):
                 with tarfile.open(sdist, 'r:gz') as tf:
                     members = {m.name.split('/', 1)[1] for m in tf.getmembers() if '/' in m.name}
                     for rel in ('tools/build_backend.py', 'src/project.py', 'kailong.ico',
-                                'example/synthetic_Ni.cif', 'docs/manual.schema.json'):
+                                'example/synthetic_Ni.cif', 'docs/manual.schema.json', *sorted(html_refs)):
                         self.assertIn(rel, members)
         finally:
             if str(ROOT / 'tools') in sys.path:

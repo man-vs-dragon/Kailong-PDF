@@ -59,7 +59,7 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 也可以在 Windows 或 Linux 的 Python 环境（如 GSAS-II 所在环境）中直接用 `pip` 安装：
 
 ```bash
-pip install .            # 仅命令行与核心数值模块（另可加 [io]、[cif]、[gui]、[ase]、[all]）
+pip install .            # 命令行与核心精修依赖（另可加 [io]、[gui]、[ase]、[all]）
 kailong --doctor
 kailong-gui              # 需要 wxPython / matplotlib
 ```

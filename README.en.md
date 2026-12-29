@@ -74,7 +74,7 @@ Run the two-phase example in PowerShell. Each output directory must be new.
 You can also install with `pip` on Windows or Linux (inside your GSAS-II Python environment, or with `KAILONG_GSAS` pointing to your GSAS-II folder):
 
 ```bash
-pip install .            # core CLI (optional extras: [io], [cif], [gui], [ase], [all])
+pip install .            # core CLI & solver deps (optional extras: [io], [gui], [ase], [all])
 kailong --doctor
 kailong-gui              # requires wxPython and matplotlib
 ```
