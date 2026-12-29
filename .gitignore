@@ -16,6 +16,8 @@ __pycache__/
 output/
 build/
 dist/
+*.egg-info/
+.eggs/
 data/
 results/
 input/

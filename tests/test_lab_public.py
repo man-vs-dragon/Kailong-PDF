@@ -7,6 +7,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import lab
 import project as P
 from chain_diagnostics import efficiency

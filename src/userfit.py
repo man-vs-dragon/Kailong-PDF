@@ -4,11 +4,8 @@ from fractions import Fraction
 import json, math, os, re, sys
 from itertools import product, combinations_with_replacement
 
-app=Path(sys.executable).resolve().parent
-for sub in ('GSAS-II','GSAS-II/GSASII'):
-    if (app/sub).exists():sys.path.insert(0,str(app/sub))
-if os.name=='nt' and (app/'Library/bin').exists():
-    _dll=os.add_dll_directory(str(app/'Library/bin'))
+import project as _P
+_P.add_gsas_paths()
 import numpy as np
 from scipy.fft import dst,next_fast_len
 from scipy.interpolate import CubicSpline

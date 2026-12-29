@@ -11,12 +11,12 @@ from unittest.mock import patch
 
 import wx
 
+from ui_smoke import capture
 import joint35
 from joint_dialog import JointDialog
 import pairs40
 from pairs40_dialog import OrderDialog, PairsDialog
 import project as P
-from ui_smoke import capture
 
 
 def check(folder=None):

@@ -34,7 +34,7 @@ def review(files):
     missing=set(manifest['required'])-files.keys()
     if missing:
         raise ValueError('Missing release material '+repr(sorted(missing)))
-    version=re.search(r"(?m)^VERSION='([^']+)'",files['project.py'].decode())[1]
+    version=re.search(r"(?m)^VERSION='([^']+)'",files['src/project.py'].decode())[1]
     for name in ('README.md','README.en.md','RELEASE_NOTES.md','CITATION.cff','docs/manual.html','docs/guide.html'):
         if version not in files[name].decode():
             raise ValueError('Check the version in '+name)

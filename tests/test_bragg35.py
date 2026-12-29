@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 from scipy.optimize import least_squares
 
+import _src  # noqa: F401
 import bragg35 as B
 import manual as M
 import project as P

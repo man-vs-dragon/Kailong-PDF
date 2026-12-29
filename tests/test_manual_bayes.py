@@ -7,6 +7,7 @@ import unittest
 import numpy as np
 from scipy.integrate import quad
 
+import _src  # noqa: F401
 import lab
 import manual
 import manual_bayes as mb

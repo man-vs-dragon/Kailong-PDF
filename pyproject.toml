@@ -1,18 +1,74 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "build_backend"
+backend-path = ["tools"]
+
+[project]
+name = "kailong-pdf"
+dynamic = ["version"]
+description = "Atomic pair distribution function (PDF) refinement workbench and CLI"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+authors = [{name = "Kailong PDF contributors"}]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+# Core numerical and CIF dependencies; GSAS-II is installed outside PyPI.
+dependencies = ["numpy>=1.26", "scipy>=1.11", "PyCifRW>=4.4"]
+
+[project.optional-dependencies]
+io = ["Pillow>=10", "h5py>=3.10"]
+gui = ["wxPython>=4.2", "matplotlib>=3.8", "Pillow>=10", "h5py>=3.10"]
+ase = ["ase>=3.23"]
+docs = ["pypdf>=5"]
+all = ["wxPython>=4.2", "matplotlib>=3.8", "Pillow>=10", "h5py>=3.10", "ase>=3.23"]
+
+[project.scripts]
+kailong = "kailong_cli:console_main"
+kailong-verify = "verify_demo:main"
+
+[project.gui-scripts]
+kailong-gui = "kailong:console_main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+  "ase40", "ase40_dialog", "ase40_worker", "ase_bridge", "ase_dialog", "ase_micro", "ase_worker",
+  "atg_p2", "atg_solver", "atomlab", "box40", "box40_cli", "box40_dialog", "bragg35", "bragg_input",
+  "chain_diagnostics", "cif40", "crystal_edit", "curves", "examples_synthetic", "gppd", "guide",
+  "inference", "inspector", "joint35", "joint_cli", "joint_dialog", "joint_view", "kailong",
+  "kailong_cli", "lab", "lab_view", "layer_results", "layerlab", "manual", "manual_bayes",
+  "manual_cli", "manual_dialog", "manual_kernel", "micro35", "p2_kernel", "p2_registry", "pairs40",
+  "pairs40_dialog", "project", "qwindows", "scatterio", "scatterio_dialog", "shelllab",
+  "structure_view", "userfit", "v3", "v3_atg", "v3_info", "v3_joint", "v3_split", "v3_tensor",
+  "verify_demo", "widgets",
+]
+
+[tool.setuptools.dynamic]
+version = {attr = "project.VERSION"}
+
 # Source distribution configuration for tools/build_release.py.
 # The desktop runs in the GSAS-II App interpreter, directly from source.
 [tool.kailong.release]
 product = "Kailong-PDF"
-directories = [".github", "docs", "example", "launcher", "notebooks", "tests", "tools"]
+directories = [".github", "docs", "example", "launcher", "notebooks", "src", "tests", "tools"]
 required = [
-  "kailong.py", "kailong.cmd", "kailong_cli.py", "kailong.ico",
-  "crystal_edit.py", "manual.py", "manual_cli.py", "manual_kernel.py",
-  "manual_dialog.py", "manual_bayes.py", "manual_ui_check.py",
-  "joint35.py", "micro35.py", "bragg35.py", "bragg_input.py",
-  "joint_cli.py", "joint_dialog.py", "joint_view.py", "joint_ui_check.py",
+  "kailong.cmd", "kailong.ico", "tools/build_backend.py",
+  "src/kailong.py", "src/kailong_cli.py", "src/project.py", "src/verify_demo.py",
+  "src/crystal_edit.py", "src/manual.py", "src/manual_cli.py", "src/manual_kernel.py",
+  "src/manual_dialog.py", "src/manual_bayes.py", "tests/ui/ui_smoke.py", "tests/ui/manual_ui_check.py",
+  "src/joint35.py", "src/micro35.py", "src/bragg35.py", "src/bragg_input.py",
+  "src/joint_cli.py", "src/joint_dialog.py", "src/joint_view.py", "tests/ui/joint_ui_check.py",
   "docs/joint-api.md", "docs/joint.schema.json",
-  "pairs40.py", "pairs40_dialog.py", "pairs40_ui_check.py", "cif40.py",
-  "ase40.py", "ase40_worker.py", "ase40_dialog.py", "ase40_ui_check.py", "docs/ase40.md",
-  "box40.py", "box40_dialog.py", "box40_cli.py", "box40_ui_check.py", "docs/box40.md",
+  "src/pairs40.py", "src/pairs40_dialog.py", "tests/ui/pairs40_ui_check.py", "src/cif40.py",
+  "src/ase40.py", "src/ase40_worker.py", "src/ase40_dialog.py", "tests/ui/ase40_ui_check.py", "docs/ase40.md",
+  "src/box40.py", "src/box40_dialog.py", "src/box40_cli.py", "tests/ui/box40_ui_check.py", "docs/box40.md",
   "docs/manual-api.md", "docs/manual.schema.json",
   "example/synthetic_mix.gr", "example/synthetic_Fe.cif",
   "launcher/Kailong.cs", "docs/Kailong-Manual-zh-CN.pdf", "docs/Kailong-PDF.pdf",

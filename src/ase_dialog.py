@@ -142,7 +142,8 @@ class ModelDialog(wx.Dialog):
         self.note.SetForegroundColour(WARM if error else INK);self.note.ChangeValue(msg)
 
     def pick_python(self):
-        with wx.FileDialog(self,'选择安装了 ASE 的 python.exe',wildcard='Python|python.exe;python3.exe|程序|*.exe',
+        wildcard='Python|python.exe;python3.exe|程序|*.exe' if os.name=='nt' else 'Python|python*;*|全部文件|*'
+        with wx.FileDialog(self,'选择安装了 ASE 的 Python',wildcard=wildcard,
                            style=wx.FD_OPEN|wx.FD_FILE_MUST_EXIST) as d:
             if d.ShowModal()==wx.ID_OK:
                 self.exe=d.GetPath();self.changed()

@@ -10,11 +10,11 @@ from unittest.mock import patch
 import numpy as np
 import wx
 
+from ui_smoke import capture
 from joint_dialog import JointDialog, P2_FIELDS, P2_GROUP, SourceDialog, StructureDialog
 import joint35
 import project as P
 import qwindows
-from ui_smoke import capture
 
 
 def check(folder=None):

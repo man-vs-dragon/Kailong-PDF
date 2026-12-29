@@ -1,4 +1,4 @@
-# Kailong PDF · 4.0.0rc1
+# Kailong PDF · 1.0.0
 
 [中文](README.md) · [Chinese quick start](docs/quickstart.zh-CN.md) · [Illustrated manual (中文)](docs/Kailong-Manual-zh-CN.pdf) · [Methods (中文)](docs/Kailong-PDF.pdf) · [Release notes](RELEASE_NOTES.md) · [Cite Kailong](CITATION.cff)
 
@@ -12,8 +12,8 @@ Choose an archive from **Releases** and extract the entire folder.
 
 | Archive | Choose it for | Launch with |
 | --- | --- | --- |
-| `Kailong-PDF-4.0.0rc1-windows-x64.zip` | Desktop use and scripting | `Kailong.exe` |
-| `Kailong-PDF-4.0.0rc1-source.zip` | Reading or developing the code and running from source | `kailong.cmd` |
+| `Kailong-PDF-1.0.0-windows-x64.zip` | Desktop use and scripting | `Kailong.exe` |
+| `Source code (zip)` | Reading or developing the code and running from source | `kailong.cmd` |
 
 Both archives require a working Windows [GSAS-II](https://github.com/AdvancedPhotonSource/GSAS-II) **App** installation. It supplies Python, wxPython and the crystallography modules. Check the [tested versions](requirements.txt). [ASE](https://ase-lib.org/) is optional for supercell and defect editing.
 
@@ -71,6 +71,14 @@ Run the two-phase example in PowerShell. Each output directory must be new.
 .\kailong.cmd manual run --config output/model/config.json --out output/mix
 ```
 
+You can also install with `pip` on Windows or Linux (inside your GSAS-II Python environment, or with `KAILONG_GSAS` pointing to your GSAS-II folder):
+
+```bash
+pip install .            # core CLI & solver deps (optional extras: [io], [gui], [ase], [all])
+kailong --doctor
+kailong-gui              # requires wxPython and matplotlib
+```
+
 Open `output/mix/project.klproj` with **Ctrl+O**. See the [manual protocol](docs/manual-api.md), [JSON schema](docs/manual.schema.json) and [joint commands](docs/joint-api.md) for scripted refinements. Run `.\kailong.cmd --verify` to repeat the synthetic controls.
 
 ## References and development
@@ -78,4 +86,4 @@ Open `output/mix/project.klproj` with **Ctrl+O**. See the [manual protocol](docs
 - [Ni notebook](notebooks/Demo.ipynb) · [P2 benchmark](notebooks/Benchmark.ipynb) · [Testing](docs/testing.md) · [Related methods and software](docs/related-projects.md)
 - [Contributing](CONTRIBUTING.md) · [Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Roadmap](ROADMAP.md) · [Release procedure](docs/release.md)
 
-Credit [Kailong PDF contributors](AUTHORS.md) and specify the version, preprocessing, model, fit ranges and free parameters. This release candidate is marked **all rights reserved**. See [LICENSE](LICENSE) and [third-party terms](THIRD_PARTY.md).
+Credit [Kailong PDF contributors](AUTHORS.md) and specify the version, preprocessing, model, fit ranges and free parameters. This release is marked **all rights reserved**. See [LICENSE](LICENSE) and [third-party terms](THIRD_PARTY.md).

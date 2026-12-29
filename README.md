@@ -1,4 +1,4 @@
-# Kailong PDF · 4.0.0rc1
+# Kailong PDF · 1.0.0
 
 **从总散射数据精修局部结构，比较原子间距与平均晶胞。**
 
@@ -14,7 +14,7 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 
 **Windows x64 · 中文界面 · 需要本机安装 GSAS-II · ASE 可选**
 
-1. 在本仓库的 **Releases** 按版本找到预发布版 `v4.0.0-rc.1`，从 **Assets** 下载 `Kailong-PDF-4.0.0rc1-windows-x64.zip`。需要开发或查阅源码时选 `-source.zip`。
+1. 在本仓库的 **Releases** 按版本找到正式版 `v1.0.0`，从 **Assets** 下载 `Kailong-PDF-1.0.0-windows-x64.zip`。需要开发或查阅源码时可直接下载 GitHub 自带的 Source code 归档。
 2. 确认 [GSAS-II](https://advancedphotonsource.github.io/GSAS-II-tutorials/install.html) 可以启动。Kailong 使用其 Python 环境和晶体学模块。完整解压 Windows 包，保留所有子目录，双击 `Kailong.exe`。若提示找不到环境，请看[安装与自检](docs/quickstart.zh-CN.md#安装与自检)。
 3. 在默认的 **Ni · 合成示例** 按 **F5** 预览，再按 **F9** 精修。参考结果为晶格常数 **a ≈ 3.55211 Å**、**Rw ≈ 2.31%**。这些值只用于核对该示例。按 **Ctrl+S** 保存工程。
 
@@ -56,6 +56,16 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 .\kailong.cmd fit --demo ni --out output/ni
 ```
 
+也可以在 Windows 或 Linux 的 Python 环境（如 GSAS-II 所在环境）中直接用 `pip` 安装：
+
+```bash
+pip install .            # 命令行与核心精修依赖（另可加 [io]、[gui]、[ase]、[all]）
+kailong --doctor
+kailong-gui              # 需要 wxPython / matplotlib
+```
+
+若 GSAS-II 安装在非默认目录，可设置环境变量 `KAILONG_GSAS` 指向其安装目录。
+
 用桌面打开 `output/ni/project.klproj`，或从 `output/ni/summary.json` 读取结果。脚本和本地智能体可通过 [人工精修接口](docs/manual-api.md)、[原子对与联合接口](docs/joint-api.md)和[原子盒接口](docs/box40.md)分步执行。
 
 ## 进一步阅读
@@ -63,12 +73,12 @@ Kailong PDF 是面向材料研究的 Windows 桌面软件。这里的 PDF 指原
 | 目的 | 资料 |
 | --- | --- |
 | 学习精修 | [30 页操作手册](docs/Kailong-Manual-zh-CN.pdf) · [Ni 精修与后验](notebooks/Demo.ipynb) · [P2 对照](notebooks/Benchmark.ipynb) |
-| 复核算法 | [14 页方法讲义](docs/Kailong-PDF.pdf) · [相关方法与软件](docs/related-projects.md) · [合成数据生成](examples_synthetic.py) · [数值基准](docs/synthetic-reference.json) |
+| 复核算法 | [14 页方法讲义](docs/Kailong-PDF.pdf) · [相关方法与软件](docs/related-projects.md) · [合成数据生成](src/examples_synthetic.py) · [数值基准](docs/synthetic-reference.json) |
 | 安装与开发 | [桌面依赖](requirements.txt) · [可选 ASE](requirements-ase.txt) · [测试方法](docs/testing.md) · [本地打包](docs/release.md) |
 | 参与项目 | [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [问题报告](SECURITY.md) · [路线图](ROADMAP.md) · [更新记录](CHANGELOG.md) |
 
 ## 引用与使用条款
 
-引用软件时请注明 **Kailong PDF contributors，Kailong PDF 4.0.0rc1**，并说明所用模型、探针、处理窗口与精修范围。仓库示例均为合成数据。当前候选版采用[保留权利声明](LICENSE)。
+引用软件时请注明 **Kailong PDF contributors，Kailong PDF 1.0.0**，并说明所用模型、探针、处理窗口与精修范围。仓库示例均为合成数据。当前版本采用[保留权利声明](LICENSE)。
 
 [软件引用信息](CITATION.cff) · [署名](AUTHORS.md) · [第三方软件与致谢](THIRD_PARTY.md)

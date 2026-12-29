@@ -5,6 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
 
+import _src  # noqa: F401
 import joint35 as J
 import project as P
 import pairs40 as A

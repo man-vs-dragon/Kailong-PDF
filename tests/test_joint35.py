@@ -5,6 +5,7 @@ from pathlib import Path
 from copy import deepcopy
 
 import numpy as np
+import _src  # noqa: F401
 import project as P
 import manual_kernel
 import micro35

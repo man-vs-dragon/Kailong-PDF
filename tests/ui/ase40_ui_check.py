@@ -12,9 +12,9 @@ from unittest.mock import patch
 
 import wx
 
+from ui_smoke import capture
 from ase40_dialog import ASEDialog, KINDS
 import project
-from ui_smoke import capture
 
 
 def check(folder=None):

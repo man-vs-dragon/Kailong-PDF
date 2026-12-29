@@ -14,6 +14,7 @@ from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from mpl_toolkits.mplot3d import proj3d
 
+import project as P
 import userfit
 
 INK = '#153449'
@@ -140,7 +141,7 @@ class StructureFrame(wx.Frame):
         self.SetBackgroundColour('#FFFFFF')
         self.SetFont(wx.Font(10,wx.FONTFAMILY_SWISS,wx.FONTSTYLE_NORMAL,wx.FONTWEIGHT_NORMAL,
                              faceName='Microsoft YaHei UI'))
-        ico=Path(__file__).with_name('kailong.ico')
+        ico=P.ROOT/'kailong.ico'
         if ico.exists():self.SetIcon(wx.Icon(str(ico),wx.BITMAP_TYPE_ICO))
         dip=self.FromDIP
         rect=wx.GetClientDisplayRect()

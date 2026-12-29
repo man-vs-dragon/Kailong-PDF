@@ -270,7 +270,8 @@ class ASEDialog(wx.Dialog):
             btn.Enable(ready)
 
     def choose_python(self):
-        with wx.FileDialog(self, '选择安装了 ASE 的 Python', wildcard='Python|*.exe',
+        wildcard = 'Python|*.exe' if os.name == 'nt' else 'Python|python*;*|全部文件|*'
+        with wx.FileDialog(self, '选择安装了 ASE 的 Python', wildcard=wildcard,
                            style=wx.FD_OPEN | wx.FD_FILE_MUST_EXIST) as d:
             if d.ShowModal() == wx.ID_OK:
                 self.exe = d.GetPath()

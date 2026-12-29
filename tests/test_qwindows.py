@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import numpy as np
+import _src  # noqa: F401
 import project as P, qwindows as W, userfit, scatterio
 
 class Matched(unittest.TestCase):

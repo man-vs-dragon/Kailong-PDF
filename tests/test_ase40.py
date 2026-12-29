@@ -7,6 +7,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import ase40
 import cif40
 from crystal_edit import Structure

@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 from examples_synthetic import make_p2
 from kailong_cli import dataset, fit, parse
 import project as P

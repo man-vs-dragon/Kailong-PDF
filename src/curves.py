@@ -1,5 +1,5 @@
 """G(r) and reciprocal-space data views, table export and inspection."""
-import csv,io
+import csv,io,sys
 import numpy as np
 import qwindows
 from widgets import *
@@ -10,10 +10,10 @@ from matplotlib.backends.backend_wxagg import FigureCanvasWxAgg
 from matplotlib.ticker import MaxNLocator
 from matplotlib.widgets import SpanSelector
 from matplotlib.lines import Line2D
-matplotlib.rcParams.update({'font.family':'Arial','font.size':10,'axes.spines.right':False,'axes.spines.top':False,
+_MPL_FONT={'font.family':'Arial','mathtext.fontset':'custom','mathtext.rm':'Arial','mathtext.it':'Arial:italic','mathtext.bf':'Arial:bold'} if sys.platform=='win32' else {'font.family':'sans-serif','font.sans-serif':['DejaVu Sans','Arial',*CJK_FONTS],'mathtext.fontset':'dejavusans'}
+matplotlib.rcParams.update({**_MPL_FONT,'font.size':10,'axes.spines.right':False,'axes.spines.top':False,
     'axes.edgecolor':'#98AAB6','axes.linewidth':.75,'axes.labelcolor':INK,'xtick.color':DIM,'ytick.color':DIM,
-    'axes.unicode_minus':False,'legend.frameon':False,'lines.linewidth':1.6,'svg.fonttype':'none',
-    'mathtext.fontset':'custom','mathtext.rm':'Arial','mathtext.it':'Arial:italic','mathtext.bf':'Arial:bold'})
+    'axes.unicode_minus':False,'legend.frameon':False,'lines.linewidth':1.6,'svg.fonttype':'none'})
 
 ICONS.update({
     'layers':'<path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>',
@@ -334,6 +334,6 @@ class Curves(wx.Panel):
     def save(self,path):
         label=self.owner.heading.GetLabel()
         if self.view=='fit' and selected(self.g):label+=f"     Rw = {selected(self.g)['rw']:.2f}%"
-        cap=self.fig.text(.50,1.04,label,ha='center',va='bottom',fontfamily='Microsoft YaHei',color=INK,fontsize=12)
+        cap=self.fig.text(.50,1.04,label,ha='center',va='bottom',fontfamily=CJK_FONTS,color=INK,fontsize=12)
         try:self.fig.savefig(path,dpi=360,bbox_inches='tight',facecolor='white')
         finally:cap.remove();self.canvas.draw_idle()

@@ -8,6 +8,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 import kailong_cli
 import project as P
 

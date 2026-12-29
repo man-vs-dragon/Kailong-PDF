@@ -34,6 +34,6 @@
 | [SrMise](https://github.com/diffpy/diffpy.srmise) | 数值方法说明、文档和测试 | [第一壳检验](split-validation.md)、[已知真值对照](../tests/test_split.py) |
 | [DebyeCalculator](https://github.com/FrederikLizakJohansen/DebyeCalculator) | Demo 与 Benchmark 笔记本、引用文件 | [演示](../notebooks/Demo.ipynb)、[模型对照](../notebooks/Benchmark.ipynb)、[CITATION.cff](../CITATION.cff) |
 | [TorchDisorder](https://github.com/Feugmo-Group/torchdisorder) | 教程、示例、脚本和研究路线图 | [示例](../example)、[路线图](../ROADMAP.md)、[脚本与打包](release.md) |
-| [GSAS-II](https://github.com/AdvancedPhotonSource/GSAS-II/tree/main/.github/workflows) | 面向不同运行环境的检查流程 | [数值 CI](../.github/workflows/numerics.yml) 及本地 [Windows 界面验收](../ui_smoke.py) |
+| [GSAS-II](https://github.com/AdvancedPhotonSource/GSAS-II/tree/main/.github/workflows) | 面向不同运行环境的检查流程 | [数值 CI](../.github/workflows/numerics.yml) 及本地 [Windows 界面验收](../tests/ui/ui_smoke.py) |
 
 Kailong 按 GSAS-II 运行时组织，当前使用源代码直接启动和 Windows 启动器。这里列出的是交付方式和可复核证据。各项目算法、授权条款和适用范围分别以原仓库为准。

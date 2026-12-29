@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+import _src  # noqa: F401
 import ase_bridge as bridge
 import layerlab
 import project

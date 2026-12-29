@@ -10,6 +10,8 @@ from unittest.mock import patch
 import numpy as np
 import wx
 
+if str(Path(__file__).resolve().parents[2] / 'src') not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 import kailong
 from lab_view import Lab
 import project as P
@@ -93,7 +95,7 @@ def smoke(folder):
             frame.manual()
             assert Path(open_document.call_args.args[0]).name=='Kailong-Manual-zh-CN.pdf'
         from scatterio_dialog import ScatterDialog
-        with ScatterDialog(frame,[Path('example/synthetic_Ni.fq')]) as dlg:
+        with ScatterDialog(frame,[P.ROOT/'example'/'synthetic_Ni.fq']) as dlg:
             dlg.SetPosition((-4500,30))
             dlg.Show()
             assert dlg.signal=='fq' and dlg.axis=='q',(dlg.signal,dlg.axis)
@@ -203,7 +205,7 @@ def smoke(folder):
         assert not P.modified(frame.g) and len(frame.g['settings']['manual']['phases'])==2
         frame.setdoc(P.new(),None)
         g=P.example()
-        g['spectrum']=qwindows.source(np.loadtxt('example/synthetic_Ni.fq'),'fq')
+        g['spectrum']=qwindows.source(np.loadtxt(P.ROOT/'example'/'synthetic_Ni.fq'),'fq')
         g['title']='Ni · F(Q) 合成示例'
         g['settings']['window']='lorch'
         g['gr']=qwindows.observation(g)

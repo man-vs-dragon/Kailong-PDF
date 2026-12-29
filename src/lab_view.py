@@ -368,8 +368,8 @@ class Lab(wx.Dialog):
         try:
             (self.work/'input.json').write_bytes(P.encode(req))
             with (self.work/'log.txt').open('wb') as fp:
-                self.job=subprocess.Popen([sys.executable,'-B','-X','utf8',str(P.ROOT/'lab.py'),str(self.work)],
-                    cwd=P.ROOT,stdout=fp,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                self.job=subprocess.Popen([sys.executable,'-B','-X','utf8',str(Path(lab.__file__).resolve()),str(self.work)],
+                    cwd=P.ROOT,env=P.subprocess_env(),stdout=fp,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         except Exception as exc:
             self.tmp.cleanup();self.message(str(exc),True);return
         self.busy(True);self.message('正在计算，保留上次结果供查看。');self.meter.SetValue(0);self.timer.Start(150)

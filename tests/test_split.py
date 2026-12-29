@@ -3,6 +3,7 @@ import json
 import unittest
 
 import numpy as np
+import _src  # noqa: F401
 from v3_split import _Evidence, _model, _wilson, _simultaneous, analyze
 
 

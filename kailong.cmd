@@ -1,7 +1,7 @@
 @echo off
 setlocal DisableDelayedExpansion
 set "PYTHONHOME="
-set "PYTHONPATH="
+set "PYTHONPATH=%~dp0src"
 set "PYTHONUTF8=1"
 set "OPENBLAS_NUM_THREADS=1"
 set "MKL_NUM_THREADS=1"
@@ -20,22 +20,22 @@ for %%G in (fit manual joint box --version --doctor --help -h) do if "%~1"=="%%G
 if /i "%~1"=="--test" goto checks
 if /i "%~1"=="--ui-test" goto checks
 if /i "%~1"=="--verify" goto checks
-"%KAILONG_GSAS%\python.exe" -B -X utf8 "%~dp0kailong.py" %*
+"%KAILONG_GSAS%\python.exe" -B -X utf8 "%~dp0src\kailong.py" %*
 set "ERR=%ERRORLEVEL%"
 if not "%ERR%"=="0" if "%~1"=="" pause
 exit /b %ERR%
 :cli
-"%KAILONG_GSAS%\python.exe" -B -X utf8 "%~dp0kailong_cli.py" %*
+"%KAILONG_GSAS%\python.exe" -B -X utf8 "%~dp0src\kailong_cli.py" %*
 exit /b %ERRORLEVEL%
 :checks
 pushd "%~dp0" || exit /b 1
 if /i "%~1"=="--test" (
     "%KAILONG_GSAS%\python.exe" -B -X utf8 -m unittest discover -s tests -v
 ) else if /i "%~1"=="--verify" (
-    "%KAILONG_GSAS%\python.exe" -B -X utf8 verify_demo.py
+    "%KAILONG_GSAS%\python.exe" -B -X utf8 src\verify_demo.py
 ) else (
     for %%T in (ui_smoke manual_ui_check joint_ui_check pairs40_ui_check ase40_ui_check box40_ui_check) do (
-        "%KAILONG_GSAS%\python.exe" -B -X utf8 %%T.py || (popd & exit /b 1)
+        "%KAILONG_GSAS%\python.exe" -B -X utf8 "tests\ui\%%T.py" || (popd & exit /b 1)
     )
 )
 set "ERR=%ERRORLEVEL%"

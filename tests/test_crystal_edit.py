@@ -6,6 +6,7 @@ import unittest
 
 import numpy as np
 
+import _src  # noqa: F401
 from crystal_edit import CELL, Structure
 from examples_synthetic import CIF, P2_CIF
 import userfit as U

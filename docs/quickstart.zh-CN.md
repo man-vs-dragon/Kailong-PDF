@@ -15,7 +15,7 @@
 | 已安装 ASE 的 Python | 超胞、三维缺陷及 P2 几何微调 | 使用 ASE 功能时 |
 | 实验曲线和对应结构 | 拟合自己的样品 | 做完示例后 |
 
-**先启动一次 GSAS-II，确认能正常打开。** 将 `Kailong-PDF-4.0.0rc1-windows-x64.zip` 解压到有写权限的文件夹。进入能同时看到 `Kailong.exe`、`kailong.cmd`、`docs` 和 `example` 的那一层。双击 `Kailong.exe`。若下载的是源码包，用 `kailong.cmd` 启动。
+**先启动一次 GSAS-II，确认能正常打开。** 将 `Kailong-PDF-1.0.0-windows-x64.zip` 解压到有写权限的文件夹。进入能同时看到 `Kailong.exe`、`kailong.cmd`、`docs` 和 `example` 的那一层。双击 `Kailong.exe`。若下载的是源码包，用 `kailong.cmd` 启动。
 
 ### 启动器找不到 GSAS-II 时
 

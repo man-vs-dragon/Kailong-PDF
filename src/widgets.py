@@ -1,4 +1,5 @@
 """Shared controls for the kailong desktop workbench."""
+import sys
 import wx, wx.svg
 from pathlib import Path
 import project as P
@@ -47,9 +48,13 @@ def icon(name,n,color=ACC):
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>'
     obj=wx.svg.SVGimage.CreateFromBytes(svg.replace('currentColor',color).encode())
     return obj.ConvertToScaledBitmap(wx.Size(n,n))
+UI_FONT='Microsoft YaHei UI' if sys.platform=='win32' else ''
+CJK_FONTS=['Microsoft YaHei','Microsoft YaHei UI'] if sys.platform=='win32' else ['Noto Sans CJK SC','WenQuanYi Micro Hei','PingFang SC','DejaVu Sans']
 def dip(w,x):return w.FromDIP(x)
-def font(size=10,strong=False,face='Microsoft YaHei UI'):
-    return wx.Font(wx.FontInfo(size).FaceName(face).Bold(strong))
+def font(size=10,strong=False,face=UI_FONT):
+    info=wx.FontInfo(size).Bold(strong)
+    if face:info.FaceName(face)
+    return wx.Font(info)
 def text(w,label,size=10,strong=False,colour=INK,style=0):
     v=wx.StaticText(w,label=label,style=style)
     v.SetFont(font(size,strong));v.SetForegroundColour(colour);return v

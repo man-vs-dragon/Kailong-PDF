@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import _src  # noqa: F401
 import manual_cli as cli
 import project as P
 
